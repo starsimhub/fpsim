@@ -456,7 +456,7 @@ class FPmod(ss.Pregnancy):
 
         # Validation
         time_to_set_contra = self.ti_contra[fecund] == 0
-        if not np.array_equal(((ppl.age[fecund] - self.fated_debut[fecund]) > - self.t.dt), time_to_set_contra):
+        if not np.array_equal(((ppl.age[fecund] - self.fated_debut[fecund]) > - self.t.dt.years), time_to_set_contra):
             errormsg = 'Should be choosing contraception for everyone past fated debut age.'
             raise ValueError(errormsg)
         return

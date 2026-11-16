@@ -336,16 +336,16 @@ class ContraceptiveChoice(ss.Connector):
 
     @property
     def average_dur_use(self):
+        """ The average duration of use of the methods, in steps: a number is in years, and a Starsim distribution's mean is in steps """
         av = 0
         for m in self.methods.values():
             if sc.isnumber(m.dur_use):
-                av += m.dur_use
-            elif hasattr(m.dur_use, 'mean'):
-                # Starsim distribution object
+                av += m.dur_use/self.t.dt_year
+            elif isinstance(m.dur_use, ss.Dist):
                 av += m.dur_use.mean()
             elif hasattr(m.dur_use, 'scale'):
-                # For distributions that use scale parameter as approximation of mean
-                av += m.dur_use.scale
+                # For distributions that use scale parameter as approximation of mean (in years)
+                av += m.dur_use.scale/self.t.dt_year
         return av / len(self.methods)
 
     # ==================================================================================
@@ -1074,8 +1074,7 @@ class ContraceptiveChoice(ss.Connector):
         return
 
     def set_dur_method(self, uids, method_used=None):
-        dt = self.t.dt_year
-        timesteps_til_update = np.full(len(uids), np.round(self.average_dur_use/dt), dtype=int)
+        timesteps_til_update = np.full(len(uids), np.round(self.average_dur_use), dtype=int)
         return timesteps_til_update
 
     def set_method(self, uids):
@@ -1171,7 +1170,8 @@ class RandomChoice(ContraceptiveChoice):
 
         # Set durations
         for method in self.methods.values():
-            method.dur_use = ss.lognormal(mean=ss.years(1), std=ss.years(1))
+            if method.dur_use is None: # Unless given
+                method.dur_use = ss.lognormal(mean=ss.years(1), std=ss.years(1))
         return
 
     def init_method_dist(self, uids):
