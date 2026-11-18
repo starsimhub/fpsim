@@ -242,11 +242,11 @@ class Sim(ss.Sim):
 
         return sim_pars
 
-    def init(self, force=False):
+    def init(self):
         """ Fully initialize the Sim with modules, people and result storage"""
-        if force or not self.initialized:
+        if not self.initialized:
             self.pars['people'] = fp.People(self.pars.n_agents, pars=self.people_pars) # Load age data and create people
-            super().init(force=force)
+            super().init()
         return self
 
     def init_results(self):
