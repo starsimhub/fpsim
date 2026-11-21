@@ -41,7 +41,7 @@ def test_calibration(n_trials=3):
     )
 
     # Calculate calibration
-    pars = dict(test=True, n_agents=20, start=2000, stop=2010, verbose=1/12)
+    pars = dict(test=True, n_agents=20, start=2006, stop=2010, verbose=1/12)
 
     calib = fp.Calibration(pars=pars, weights=dict(pop_size=100))
     calib.calibrate(calib_pars=calib_pars, n_trials=1, n_workers=1)

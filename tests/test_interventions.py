@@ -615,10 +615,10 @@ def test_dmpasc_scenario_integration():
     sc.heading('Testing DMPA-SC scenario integration...')
 
     np.random.seed(43)  # Reproducibility; ensures initiation/switching yield some users
-    pars = dict(n_agents=1200, start=2000, stop=2030, verbose=0, location='kenya')
+    pars = dict(n_agents=1200, start=2010, stop=2030, verbose=0, location='kenya')  # Starts at 2010 to be quicker
 
     # Baseline growth
-    baseline = fp.change_initiation(years=[2000, 2030], perc=0.02, annual=True)
+    baseline = fp.change_initiation(years=[2010, 2030], perc=0.02, annual=True)
 
     # Add DMPA-SC method (needs a base duration distribution)
     dmpasc = fp.Method(

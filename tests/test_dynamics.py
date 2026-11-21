@@ -8,11 +8,15 @@ import fpsim as fp
 import matplotlib.pyplot as plt
 import numpy as np
 
-workers    = 1 # The number of worker processes (None for one per CPU; 1 runs in serial, for debugging)
+workers     = 1 # The number of worker processes (None for one per CPU; 1 runs in serial, for debugging)
+n_agents    = 2000 # Agents are cheap, steps are not: more agents keep short runs clear of seed noise
+start_year  = 2005 # Short runs keep these tests quick
+change_year = 2006 # When test_mcpr changes the covariates
+end_year    = 2010 # Over seeds 1-12, each covariate raised the final mCPR by at least 0.02
 
 
 def make_sim_parts(location='ethiopia', new_p_use_pars=False):
-    pars = dict(n_agents=500, start_year=2000, end_year=2020, seed=1, verbose=0, location=location)
+    pars = dict(n_agents=n_agents, start_year=start_year, end_year=end_year, seed=1, verbose=0, location=location)
     edu = fp.Education(location=location)
     choice = fp.StandardChoice(location=location)
     if new_p_use_pars:
@@ -65,8 +69,7 @@ def test_mcpr(location='senegal', do_plot=False):
     # Create interventions and sims
     sims = sc.autolist()
     def select_women(sim):
-        sim.people.female.uids
-        return
+        return sim.people.female.uids
 
     def make_zeros():
         zero_states = sc.autolist()
@@ -74,9 +77,9 @@ def test_mcpr(location='senegal', do_plot=False):
             zero_states += fp.change_people_state(
                                 covar.pplattr,
                                 eligibility=select_women,
-                                years=2000.0,
+                                years=float(start_year),
                                 new_val=covar.val0,
-                                name=f"change_state_{covar.pplattr}_2000"
+                                name=f"change_state_{covar.pplattr}_{start_year}"
                             )
         return zero_states
 
@@ -87,9 +90,9 @@ def test_mcpr(location='senegal', do_plot=False):
         change_state = fp.change_people_state(
                             covar.pplattr,
                             eligibility=select_women,
-                            years=2010.0,
+                            years=float(change_year),
                             new_val=covar.val,
-                            name=f"change_state_{covar.pplattr}_2010"
+                            name=f"change_state_{covar.pplattr}_{change_year}"
                         )
         sims += make_sim(intvs=make_zeros()+[change_state], location=location, label=f'Increased {covar.pplattr}')
 
@@ -107,8 +110,8 @@ def test_mcpr(location='senegal', do_plot=False):
         else:
             base = sims[0].results[covar.resname]
             intv = sims[ri+1].results[covar.resname]
-        assert base[-1] <= intv[-1], f'Increasing {covar.pplattr} should register in results, but {intv[-1]}<{base[-1]}'
-        print(f"✓ ({base[-1]:.2f} <= {intv[-1]:.2f})")
+        assert base[-1] < intv[-1], f'Increasing {covar.pplattr} should register in results, but {intv[-1]}<={base[-1]}'
+        print(f"✓ ({base[-1]:.2f} < {intv[-1]:.2f})")
         covar.base = base
         covar.intv = intv
         covar.mcpr = sims[ri+1].results.contraception.mcpr
@@ -118,8 +121,7 @@ def test_mcpr(location='senegal', do_plot=False):
     print('Computed mCPRs:')
     for sim, mcpr in zip(sims, mcprs):
         print(f'{sim.label}: {mcpr:.2f}')
-    # assert mcprs[0] == min(mcprs), 'Increasing any covariate should increase contraceptive use.'
-    print(f"✗ (TEST FAILS: mCPR DOES NOT INCREASE WITH ALL COVARIATES) - NEED TO DEBUG")
+    assert all(mcprs[0] < mcpr for mcpr in mcprs[1:]), 'Increasing any covariate should increase contraceptive use.'
 
     # Plot
     if do_plot:

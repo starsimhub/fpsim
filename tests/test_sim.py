@@ -7,6 +7,7 @@ import sciris as sc
 import starsim as ss
 import numpy as np
 import pytest
+from fpsim.defaults import valid_country_locs, valid_region_locs
 
 
 par_kwargs = dict(test=True)
@@ -134,32 +135,31 @@ def test_location_validation():
     assert sim_test_param.pars.location == 'senegal'  # test mode location
     print('OK (test=True automatically sets location)')
 
-    # Test 5: All available locations should load and initialize successfully
-    from fpsim.defaults import valid_country_locs, valid_region_locs
+    return
 
-    # Get all valid locations (country + region locations)
-    all_locations = valid_country_locs.copy()
-    for region_list in valid_region_locs.values():
-        all_locations.extend(region_list)
 
-    for location in all_locations:
-        try:
-            # Test that location can load data and modules
-            method_choice = fp.SimpleChoice(location=location)
-            edu = fp.Education(location=location)
+# All valid locations (country + region locations)
+all_locations = valid_country_locs + [loc for region_list in valid_region_locs.values() for loc in region_list]
 
-            # Test that sim can be created and initialized (but not run)
-            sim = fp.Sim(n_agents=50, location=location, start=2010, stop=2011,
-                        contraception_module=method_choice, education_module=edu)
-            sim.init()  # Initialize but don't run
 
-            print(f'✓ (location="{location}" loads and initializes)')
+@pytest.mark.parametrize('location', all_locations)
+def test_location_init(location):
+    """ Test that each available location loads and initializes successfully """
+    try:
+        # Test that location can load data and modules
+        method_choice = fp.SimpleChoice(location=location)
+        edu = fp.Education(location=location)
 
-        except Exception as e:
-            print(f'✗ (location="{location}" failed: {e})')
-            raise AssertionError(f'Location "{location}" should load and initialize successfully') from e
+        # Test that sim can be created and initialized (but not run)
+        sim = fp.Sim(n_agents=50, location=location, start=2010, stop=2011,
+                    contraception_module=method_choice, education_module=edu)
+        sim.init()  # Initialize but don't run
 
-    print('✓ (all location validation tests passed)')
+        print(f'✓ (location="{location}" loads and initializes)')
+
+    except Exception as e:
+        print(f'✗ (location="{location}" failed: {e})')
+        raise AssertionError(f'Location "{location}" should load and initialize successfully') from e
 
     return
 
@@ -215,6 +215,8 @@ if __name__ == '__main__':
     sims2 = test_mid_choice()
     test_sim_creation()
     test_location_validation()
+    for location in all_locations:
+        test_location_init(location)
     exp = test_senegal()
     sim = test_birth_outcomes()
 

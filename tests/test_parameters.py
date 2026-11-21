@@ -121,7 +121,7 @@ consumed_at_init = {
 }
 
 # Parameters that may be None for some locations (optional)
-optional_pars = {'region', 'regional'}
+optional_pars = {'region', 'regional', 'p_female'} # p_female: None for the people's own fraction (see ss.Pregnancy)
 
 # Known issues: parameters defined but not yet wired into model logic
 # TODO: fix these — they are defined in FPPars but never accessed during a sim run

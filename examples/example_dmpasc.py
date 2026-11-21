@@ -55,7 +55,7 @@ def make_baseline_inj_growth(pars, *, name):
     )
 
 
-def main(do_save=True, do_show=True, workers=None):
+def main(do_save=True, do_show=True, workers=None, **kwargs):
     """
     Run all DMPA-SC scenarios and generate comparison plots.
     
@@ -63,6 +63,7 @@ def main(do_save=True, do_show=True, workers=None):
         do_save (bool): Save dashboard PNG to dmpasc_dashboard.png
         do_show (bool): Display plots interactively (blocks on plt.show())
         workers (int): The number of worker processes (default None, one per CPU; 1 runs them sequentially)
+        kwargs (dict): Override the sim parameters below, e.g. n_agents=1000 for a quicker run
     """
     
     pars = dict(
@@ -73,6 +74,7 @@ def main(do_save=True, do_show=True, workers=None):
         rand_seed=1,
         verbose=0,
     )
+    pars.update(kwargs)
     
     print("Running DMPA-SC scenarios...")
     print("=" * 60)
