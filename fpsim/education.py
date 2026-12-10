@@ -83,11 +83,11 @@ class Education(ss.Connector):
         """ Initialize results """
         super().init_results()
         results = [
-            ss.Result('mean_attainment', label='Mean education attainment', scale=False),
-            ss.Result('mean_objective', label='Mean education objective', scale=False),
-            ss.Result('prop_completed', label='Proportion completed education', scale=False),
-            ss.Result('prop_in_school', label='Proportion in school', scale=False),
-            ss.Result('prop_dropped', label='Proportion dropped', scale=False),
+            ss.Result('mean_attainment', label='Mean education attainment', kind='ratio'),
+            ss.Result('mean_objective', label='Mean education objective', kind='ratio'),
+            ss.Result('prop_completed', label='Proportion completed education', kind='ratio'),
+            ss.Result('prop_in_school', label='Proportion in school', kind='ratio'),
+            ss.Result('prop_dropped', label='Proportion dropped', kind='ratio'),
         ]
         self.define_results(*results)
         return
@@ -272,7 +272,7 @@ class Education(ss.Connector):
                                 self.interrupted &
                                 ~self.completed &
                                 ~self.dropped &
-                                ((self.ti - fp.ti_delivery) > 9)  # 9 months postpartum
+                                ((self.ti - fp.ti_delivered) > 9)  # 9 months postpartum
                                 )
         self.interrupted[postpartum_students] = False
         return
@@ -287,9 +287,9 @@ class Education(ss.Connector):
         self.completed[completed.uids] = True
         return
 
-    def update_results(self):
-        """ Update results for education module """
-        super().update_results()
+    def record_states(self):
+        """ Record the education results at the start of the step """
+        super().record_states()
         ppl = self.sim.people
         f = ppl.female & (ppl.age >= 15)
         self.results.mean_attainment[self.ti] = np.mean(self.attainment[f])

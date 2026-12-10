@@ -55,14 +55,15 @@ def make_baseline_inj_growth(pars, *, name):
     )
 
 
-def main(do_save=True, do_show=True, parallel=True):
+def main(do_save=True, do_show=True, workers=None, **kwargs):
     """
     Run all DMPA-SC scenarios and generate comparison plots.
     
     Args:
         do_save (bool): Save dashboard PNG to dmpasc_dashboard.png
         do_show (bool): Display plots interactively (blocks on plt.show())
-        parallel (bool): Run simulations in parallel (default True)
+        workers (int): The number of worker processes (default None, one per CPU; 1 runs them sequentially)
+        kwargs (dict): Override the sim parameters below, e.g. n_agents=1000 for a quicker run
     """
     
     pars = dict(
@@ -73,6 +74,7 @@ def main(do_save=True, do_show=True, parallel=True):
         rand_seed=1,
         verbose=0,
     )
+    pars.update(kwargs)
     
     print("Running DMPA-SC scenarios...")
     print("=" * 60)
@@ -86,8 +88,8 @@ def main(do_save=True, do_show=True, parallel=True):
     ]
     
     # Run in parallel
-    print(f"\nRunning {len(sims)} simulations {'in parallel' if parallel else 'sequentially'}...")
-    msim = ss.parallel(*sims, parallel=parallel)
+    print(f"\nRunning {len(sims)} simulations {'sequentially' if workers == 1 else 'in parallel'}...")
+    msim = ss.parallel(*sims, workers=workers)
     
     # Map results to scenario labels
     scenario_labels = [
@@ -244,7 +246,7 @@ def make_scenario_1_sim(pars):
         method_pars={
             'name': 'dmpasc3',
             'label': 'DMPA-SC 3-month',
-            'dur_use': ss.lognorm_ex(mean=2, std=1),
+            'dur_use': ss.lognormal(mean=2, std=1),
             'rel_dur_use': 2.0,  # Placeholder: 2x duration vs injectables
         },
         copy_from='inj',
@@ -290,7 +292,7 @@ def make_scenario_2_sim(pars):
     add_3month_intv = fp.add_method(
         year=2025,
         method_pars={'name': 'dmpasc3', 'label': 'DMPA-SC 3-month', 
-                     'dur_use': ss.lognorm_ex(mean=2, std=1), 'rel_dur_use': 2.0},
+                     'dur_use': ss.lognormal(mean=2, std=1), 'rel_dur_use': 2.0},
         copy_from='inj',
         verbose=False,
         name='add_dmpasc3_s2'
@@ -299,7 +301,7 @@ def make_scenario_2_sim(pars):
     add_6month_intv = fp.add_method(
         year=2030,
         method_pars={'name': 'dmpasc6', 'label': 'DMPA-SC 6-month',
-                     'dur_use': ss.lognorm_ex(mean=2, std=1), 'rel_dur_use': 2.5},
+                     'dur_use': ss.lognormal(mean=2, std=1), 'rel_dur_use': 2.5},
         copy_from='inj',
         verbose=False,
         name='add_dmpasc6_s2'
@@ -362,14 +364,14 @@ def print_summary_statistics(scenarios):
     
     baseline = scenarios['Baseline']
     baseline_mcpr = baseline.results.contraception.mcpr[-1] * 100
-    baseline_births = baseline.results.fp.births.sum()  # cum_births was removed in v3.6.0
+    baseline_births = baseline.results.fp.birth.sum()
     
     print(f"\n{'Scenario':<40} {'mCPR (%)':<12} {'Δ mCPR':<12} {'Births Averted':<15}")
     print("-" * 80)
     
     for label, sim in scenarios.items():
         mcpr = sim.results.contraception.mcpr[-1] * 100
-        births_averted = baseline_births - sim.results.fp.births.sum()
+        births_averted = baseline_births - sim.results.fp.birth.sum()
         print(f"{label:<40} {mcpr:>10.2f}  {mcpr - baseline_mcpr:>10.2f}  {births_averted:>13.0f}")
     
     print("-" * 80)

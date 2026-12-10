@@ -7,6 +7,7 @@ import sciris as sc
 import starsim as ss
 import numpy as np
 import pytest
+from fpsim.defaults import valid_country_locs, valid_region_locs
 
 
 par_kwargs = dict(test=True)
@@ -109,7 +110,7 @@ def test_sim_creation():
     assert sim4.connectors.contraception.pars.prob_use_intercept == 0.5, "Contraception par failed"
     assert sim4.connectors.contraception.pars.prob_use_year == 2010, "Contraception par failed"
     assert sim4.connectors.edu.pars.age_start == 7, "Education par failed"
-    assert sim4.pars.fp.short_int == 20, "FP par failed"
+    assert sim4.pars.fp.short_int == ss.months(20), "FP par failed"
     assert sim4.pars.fp.p_infertile.pars.p == 0.18, "FP par failed"
 
     print('✓ (successfully created sims with different methods)')
@@ -134,32 +135,31 @@ def test_location_validation():
     assert sim_test_param.pars.location == 'senegal'  # test mode location
     print('OK (test=True automatically sets location)')
 
-    # Test 5: All available locations should load and initialize successfully
-    from fpsim.defaults import valid_country_locs, valid_region_locs
+    return
 
-    # Get all valid locations (country + region locations)
-    all_locations = valid_country_locs.copy()
-    for region_list in valid_region_locs.values():
-        all_locations.extend(region_list)
 
-    for location in all_locations:
-        try:
-            # Test that location can load data and modules
-            method_choice = fp.SimpleChoice(location=location)
-            edu = fp.Education(location=location)
+# All valid locations (country + region locations)
+all_locations = valid_country_locs + [loc for region_list in valid_region_locs.values() for loc in region_list]
 
-            # Test that sim can be created and initialized (but not run)
-            sim = fp.Sim(n_agents=50, location=location, start=2010, stop=2011,
-                        contraception_module=method_choice, education_module=edu)
-            sim.init()  # Initialize but don't run
 
-            print(f'✓ (location="{location}" loads and initializes)')
+@pytest.mark.parametrize('location', all_locations)
+def test_location_init(location):
+    """ Test that each available location loads and initializes successfully """
+    try:
+        # Test that location can load data and modules
+        method_choice = fp.SimpleChoice(location=location)
+        edu = fp.Education(location=location)
 
-        except Exception as e:
-            print(f'✗ (location="{location}" failed: {e})')
-            raise AssertionError(f'Location "{location}" should load and initialize successfully') from e
+        # Test that sim can be created and initialized (but not run)
+        sim = fp.Sim(n_agents=50, location=location, start=2010, stop=2011,
+                    contraception_module=method_choice, education_module=edu)
+        sim.init()  # Initialize but don't run
 
-    print('✓ (all location validation tests passed)')
+        print(f'✓ (location="{location}" loads and initializes)')
+
+    except Exception as e:
+        print(f'✗ (location="{location}" failed: {e})')
+        raise AssertionError(f'Location "{location}" should load and initialize successfully') from e
 
     return
 
@@ -185,7 +185,7 @@ def test_birth_outcomes():
     # A twin pregnancy where one twin dies via p_loss counts as 1 pregnancy but 2 outcomes
     # (1 miscarriage + 1 live birth), so outcomes can exceed pregnancies by up to n_twinbirths
     fpmod = sim.people.fp
-    was_preg_bools = (fpmod.n_pregnancies > 0) & ~fpmod.pregnant
+    was_preg_bools = (fpmod.n_pregnancies > 0) & ~fpmod.P
     n_pregnancies = fpmod.n_pregnancies[was_preg_bools]
     n_outcomes = (
         fpmod.n_births[was_preg_bools] +
@@ -215,6 +215,8 @@ if __name__ == '__main__':
     sims2 = test_mid_choice()
     test_sim_creation()
     test_location_validation()
+    for location in all_locations:
+        test_location_init(location)
     exp = test_senegal()
     sim = test_birth_outcomes()
 

@@ -1,3 +1,5 @@
+# Last verified on: Starsim 4.0.0 (e6ec08d2)
+
 from .version import __version__, __versiondate__
 from .settings import *
 from .utils import *
@@ -16,4 +18,3 @@ from .calibration import *
 from .scenarios import *
 from .education import *
 from .plotting import *
-from .arrays import *

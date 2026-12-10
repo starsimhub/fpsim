@@ -147,7 +147,7 @@ class add_method(ss.Intervention):
 
         # Using a Method object directly
         new_method = fp.Method(name='new_impl', label='New Implant', efficacy=0.999,
-                               dur_use=ss.lognorm_ex(ss.years(3), ss.years(0.5)), modern=True)
+                               dur_use=ss.lognormal(ss.years(3), ss.years(0.5)), modern=True)
         intv = fp.add_method(year=2010, method=new_method, copy_from='impl')
 
         # Copying from source method (method=None, method_pars=None)
@@ -718,7 +718,7 @@ class change_initiation(ss.Intervention):
         eligible = (ppl.female & ppl.alive &                        # living women
                     (ppl.age < self.sim.pars.fp['age_limit_fecundity']) &  # who are fecund
                     ppl.fp.sexual_debut &                           # who already had their sexual debut
-                    (~ppl.fp.pregnant) &                            # who are not currently pregnant
+                    (~ppl.fp.P) &                                   # who are not currently pregnant
                     (~ppl.fp.postpartum) &                          # who are not in postpartum
                     (~ppl.fp.on_contra)                             # who are not already on contra
                     )

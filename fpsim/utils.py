@@ -16,7 +16,6 @@ from scipy import interpolate as si
 __all__ = ['DuplicateNameException', 'data2interp']
 
 
-@nb.jit((nb.float32[:], ), cache=True, nopython=True)
 def digitize_ages_1yr(ages):
     """
     Return the indices of the 1-year bins to which each value in ages array belongs.

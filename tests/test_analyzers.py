@@ -41,7 +41,7 @@ def test_calibration(n_trials=3):
     )
 
     # Calculate calibration
-    pars = dict(test=True, n_agents=20, start=2000, stop=2010, verbose=1/12)
+    pars = dict(test=True, n_agents=20, start=2006, stop=2010, verbose=1/12)
 
     calib = fp.Calibration(pars=pars, weights=dict(pop_size=100))
     calib.calibrate(calib_pars=calib_pars, n_trials=1, n_workers=1)
@@ -201,7 +201,7 @@ def test_education_recorder():
     ok('Age values are non-negative')
 
     # Check that pregnant values are 0 or 1 where not NaN
-    preg_data = an.trajectories['pregnant']
+    preg_data = an.trajectories['P']
     valid_preg = preg_data[~np.isnan(preg_data)]
     assert np.all(np.isin(valid_preg, [0, 1])), 'Pregnant values should be 0 or 1'
     ok('Pregnant values are boolean')

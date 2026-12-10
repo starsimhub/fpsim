@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 import fpsim as fp  # noqa: E402
 
-parallel   = 1 # Whether to run in serial (for debugging)
+workers    = None # The number of worker processes (None for one per CPU; 1 runs in serial, for debugging)
 do_plot  = 1 # Whether to do plotting in interactive mode
 # sc.options(backend='agg') # Turn off interactive plots
 
@@ -53,13 +53,13 @@ def test_change_par():
     s2 = make_sim(interventions=[sc.dcp(cp1), cp2], label='Low exposure, reset')
 
     # Run
-    m = ss.parallel(s0, s1, s2, parallel=parallel)
+    m = ss.parallel(s0, s1, s2, workers=workers)
     s0, s1, s2 = m.sims[:] # Replace with run versions
 
     # Test exposure factor change
-    base_births = s0.results.fp.births.sum()
-    cp1_births   = s1.results.fp.births.sum()
-    cp2_births  = s2.results.fp.births.sum()
+    base_births = s0.results.fp.birth.sum()
+    cp1_births   = s1.results.fp.birth.sum()
+    cp2_births  = s2.results.fp.birth.sum()
     assert s1.pars.fp.exposure_factor == ec, f'change_pars() did not change exposure factor to {ec}'
     assert cp1_births < base_births, f'Reducing exposure factor should reduce births, but {cp1_births} is not less than the baseline of {base_births}'
 
@@ -86,12 +86,12 @@ def test_change_people_state():
     """ Testing that change_people_state() modifies sim results in expected ways """
     sc.heading('Testing change_people_state()...')
 
-    pars = dict(n_agents=500, start=2000, stop=2010, rand_seed=1, verbose=-1, location='kenya')
+    pars = dict(n_agents=500, start=2000, stop=2010, rand_seed=1, verbose=0, location='kenya')
     ms = fp.SimpleChoice(location='kenya')
 
     # Change ever user
     prior_use_lift = fp.change_people_state('fp.ever_used_contra', years=2009, new_val=True, eligibility=np.arange(500), prop=1, annual=False)
-    prior_use_gone = fp.change_people_state('fp.ever_used_contra', years=2010, new_val=False, eligibility=np.arange(500), prop=1, annual=False)
+    prior_use_gone = fp.change_people_state('fp.ever_used_contra', years=2010 - 1/12, new_val=False, eligibility=np.arange(500), prop=1, annual=False)
 
     # Make and run sim
     s0 = fp.Sim(pars=pars, contraception_module=sc.dcp(ms), label="Baseline")
@@ -292,13 +292,13 @@ def test_add_method_split_shares_boundaries(split, expected_source_frac, expecte
     return sim
 
 
-@pytest.mark.parametrize('year_offset', [0, 2])
+@pytest.mark.parametrize('year_offset', [0, 2 - 1/12])
 def test_add_method_year_boundaries(year_offset):
-    """Boundary analysis: year at sim start and sim stop should activate without error."""
+    """Boundary analysis: a year at the sim's start, or at the start of its last step (a month before its stop), should activate without error."""
     sc.heading('Testing add_method() year boundary behavior...')
 
     pars = dict(n_agents=200, start=2000, stop=2002, verbose=0, location='kenya')
-    year = pars['start'] + year_offset  # 2000 or 2002
+    year = pars['start'] + year_offset  # 2000, or the last step
     new_name = f'year_boundary_{year}'
     intv = fp.add_method(
         year=year,
@@ -315,6 +315,22 @@ def test_add_method_year_boundaries(year_offset):
     # Intervention should have activated by the end of the run
     assert sim.interventions[0].activated is True
     return sim
+
+
+class recorded_initiation(fp.change_initiation):
+    """ change_initiation that records the age of each woman it starts on a method, when it starts her """
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.start_ages = []
+        return
+
+    def step(self):
+        fpppl = self.sim.people.fp
+        before = fpppl.method.raw.copy()
+        super().step()
+        started = ss.uids(np.flatnonzero(fpppl.method.raw != before))
+        self.start_ages += self.sim.people.age[started].tolist()
+        return
 
 
 def test_age_restricted_initiation_basic():
@@ -335,7 +351,7 @@ def test_age_restricted_initiation_basic():
             'label': 'Test Method',
             'efficacy': 0.95,
             'modern': True,
-            'dur_use': ss.lognorm_ex(mean=2, std=1)
+            'dur_use': ss.lognormal(mean=2, std=1)
         },
         copy_from='pill',
         split_shares=0,
@@ -344,7 +360,7 @@ def test_age_restricted_initiation_basic():
     )
 
     # Age-restricted initiation using enhanced change_initiation
-    init_intv = fp.change_initiation(
+    init_intv = recorded_initiation(
         years=[2005, 2010],
         age_range=(15, 30),  # Broader range so enough eligible women for robust test
         perc=0.12,
@@ -365,12 +381,12 @@ def test_age_restricted_initiation_basic():
 
     assert users.sum() > 0, 'No users of test method found'
 
-    # Check that users are in the target age range (or were when initiated)
-    # This is approximate since people age during simulation
-    user_ages = sim.people.age[users]
-    # Allow some buffer since people aged during sim (age_range is 15-30)
-    assert user_ages.min() >= 14, f'Found user younger than expected: {user_ages.min()}'
-    assert user_ages.max() <= 32, f'Found user older than expected: {user_ages.max()}'
+    # Check that the women the intervention started were in the target age range when it started them (age_range is
+    # 15-30); by 2010 they are older, and others can also switch to the method (copied from the pill) at any age
+    start_ages = np.array(sim.interventions.init_test_method.start_ages)
+    assert len(start_ages) > 0, 'The intervention started no one on the test method'
+    assert start_ages.min() >= 15, f'Found a woman started younger than expected: {start_ages.min()}'
+    assert start_ages.max() < 30, f'Found a woman started older than expected: {start_ages.max()}'
 
     print(f'✓ Age-restricted initiation created {users.sum()} users in target age range')
     return sim
@@ -392,7 +408,7 @@ def test_age_restricted_initiation_time_varying():
             'label': 'Test Method 2',
             'efficacy': 0.95,
             'modern': True,
-            'dur_use': ss.lognorm_ex(mean=2, std=1)
+            'dur_use': ss.lognormal(mean=2, std=1)
         },
         copy_from='pill',
         split_shares=0,
@@ -472,7 +488,7 @@ def test_method_switching_basic():
             'label': 'Target Method',
             'efficacy': 0.96,
             'modern': True,
-            'dur_use': ss.lognorm_ex(mean=2, std=1)
+            'dur_use': ss.lognormal(mean=2, std=1)
         },
         copy_from='pill',
         split_shares=0,
@@ -530,7 +546,7 @@ def test_method_switching_multiple_sources():
             'label': 'Target Method',
             'efficacy': 0.97,
             'modern': True,
-            'dur_use': ss.lognorm_ex(mean=2, std=1)
+            'dur_use': ss.lognormal(mean=2, std=1)
         },
         copy_from='pill',
         verbose=False,
@@ -599,10 +615,10 @@ def test_dmpasc_scenario_integration():
     sc.heading('Testing DMPA-SC scenario integration...')
 
     np.random.seed(43)  # Reproducibility; ensures initiation/switching yield some users
-    pars = dict(n_agents=1200, start=2000, stop=2030, verbose=0, location='kenya')
+    pars = dict(n_agents=1200, start=2010, stop=2030, verbose=0, location='kenya')  # Starts at 2010 to be quicker
 
     # Baseline growth
-    baseline = fp.change_initiation(years=[2000, 2030], perc=0.02, annual=True)
+    baseline = fp.change_initiation(years=[2010, 2030], perc=0.02, annual=True)
 
     # Add DMPA-SC method (needs a base duration distribution)
     dmpasc = fp.Method(
@@ -610,7 +626,7 @@ def test_dmpasc_scenario_integration():
         label='DMPA-SC',
         efficacy=0.983,
         modern=True,
-        dur_use=ss.lognorm_ex(mean=2, std=1),  # Base duration
+        dur_use=ss.lognormal(mean=2, std=1),  # Base duration
         rel_dur_use=2.0,  # 2x scaling factor
     )
     add_dmpasc = fp.add_method(year=2020, method=dmpasc, copy_from='inj', split_shares=0, verbose=False, name='add_dmpasc')
