@@ -704,4 +704,5 @@ class FPmod(ss.Pregnancy):
         res = self.results
         res['total_births'][:] = res['birth'][:] + res['stillbirth'][:]
         res['imr'][:] = sc.safedivide(res['infant_mortality'][:], res['birth'][:], default=0) * 1e3
+        res['imr'].parts = (1e3*res['infant_mortality'], res['birth']) # So that over a year it is the infant deaths over the births, as Starsim's mmr is
         return
