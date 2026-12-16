@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 keywords = ["family planning", "women's health", "agent-based model", "simulation"]
 
 authors = [
-  { name = "Michelle O'Brien", email = "info@fpsim.org" },
+  { name = "Michelle O'Brien" },
   { name = "Annie Valente" },
   { name = "Cliff Kerr" },
   { name = "Robyn Stuart" },
@@ -24,6 +24,7 @@ authors = [
   { name = "Emily Driano" },
   { name = "Marita Zimmermann" },  
 ]
+maintainers = [{ name = "FPsim team", email = "info@fpsim.org" }]
 
 classifiers = [
   "Environment :: Console",
