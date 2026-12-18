@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-2ea75f15572b8e2720df5d9910bedce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-bff7355106e62d1e90b464c12b24e902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -587,7 +587,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>This tutorial walks you through how to define parameters and run the simulation. The next tutorial will show you how to plot the results of a simulation.</p>
 <p>To create, run, and plot a sim with default options is just:</p>
-<div id="e5440439" class="cell" data-execution_count="1">
+<div id="a3c29c9f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> fpsim <span class="im">as</span> fp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">location</span><span class="op">=</span><span class="st">'kenya'</span>)</span>
@@ -596,40 +596,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...
-Initializing sim with 1000 agents</code></pre>
+Sim: fp, deaths, contraception, edu, as 1,000 agents, years 2000 to 2020
+  Running as agents: n_agents was given
+  Note: conception (NP &gt;&gt; P) has a rate that reads no state, so it is not transmission: people are infected at that rate whoever is infectious. For transmission, multiply by the infectious state (e.g. beta * I); if it is meant (a force of infection from outside), give acquisition=True
+  Note: "fp" runs with a step of years(0.0833333), longer than 28 days: children face death rates for half the step they are born in, and are years(0.0833333) old at the next, so neonatal_death (deaths within 28 days) counts only the deaths in that first half step. Use a step of a week or less for neonatal and infant deaths
+  Note: fp: women pregnant at the start, conceived over the 9 steps before it (burnin=True)</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
-  self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2000 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2001 (12/241) (0.19 s)  •——————————————————— 5%
-  Running 2002 (24/241) (0.38 s)  ••—————————————————— 10%
-  Running 2003 (36/241) (0.57 s)  •••————————————————— 15%
-  Running 2004 (48/241) (0.77 s)  ••••———————————————— 20%
-  Running 2005 (60/241) (0.97 s)  •••••——————————————— 25%
-  Running 2006 (72/241) (1.18 s)  ••••••—————————————— 30%
-  Running 2007 (84/241) (1.39 s)  •••••••————————————— 35%
-  Running 2008 (96/241) (1.61 s)  ••••••••———————————— 40%
-  Running 2009 (108/241) (1.82 s)  •••••••••——————————— 45%
-  Running 2010 (120/241) (2.05 s)  ••••••••••—————————— 50%
-  Running 2011 (132/241) (2.27 s)  •••••••••••————————— 55%
-  Running 2012 (144/241) (2.49 s)  ••••••••••••———————— 60%
-  Running 2013 (156/241) (2.71 s)  •••••••••••••——————— 65%
-  Running 2014 (168/241) (2.95 s)  ••••••••••••••—————— 70%
-  Running 2015 (180/241) (3.18 s)  •••••••••••••••————— 75%
-  Running 2016 (192/241) (3.42 s)  ••••••••••••••••———— 80%
-  Running 2017 (204/241) (3.65 s)  •••••••••••••••••——— 85%
-  Running 2018 (216/241) (3.90 s)  ••••••••••••••••••—— 90%
-  Running 2019 (228/241) (4.15 s)  •••••••••••••••••••— 95%
-  Running 2020 (240/241) (4.40 s)  •••••••••••••••••••• 100%
-</code></pre>
+<div class="cell-output cell-output-display">
+<pre><code>  Done in 1.9 s</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="T1_intro_files/figure-html/cell-2-output-4.png" width="1298" height="964" class="figure-img"></p>
+<p><img src="T1_intro_files/figure-html/cell-2-output-3.png" width="1293" height="964" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -648,92 +627,73 @@ Initializing sim with 1000 agents</code></pre>
 <li>Education <br></li>
 </ul>
 <p>The most common category of parameters to change in FPsim is the basic category, which includes the geographic location (i.e.&nbsp;Kenya, Senegal, northern India), the starting population, the starting year, and the initial number of agents. We can define these as:</p>
-<div id="14f3af1f" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span>   <span class="op">=</span> <span class="dv">10_000</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">location</span>   <span class="op">=</span> <span class="st">'kenya'</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_year</span> <span class="op">=</span> <span class="dv">2000</span>, </span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_year</span>   <span class="op">=</span> <span class="dv">2020</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0f54d781" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span>   <span class="op">=</span> <span class="dv">10_000</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">location</span>   <span class="op">=</span> <span class="st">'kenya'</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_year</span> <span class="op">=</span> <span class="dv">2000</span>, </span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_year</span>   <span class="op">=</span> <span class="dv">2020</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="running-simulations" class="level1">
 <h1>Running simulations</h1>
 <p>Running a simulation is pretty easy. In fact, running a sim with the parameters we defined above is just:</p>
-<div id="867a5e20" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(pars)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0f9257e5" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(pars)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...
-Initializing sim with 10000 agents</code></pre>
+Sim: fp, deaths, contraception, edu, as 10,000 agents, years 2000 to 2020
+  Running as agents: P.time_in is a clock, which only agents keep
+  Note: conception (NP &gt;&gt; P) has a rate that reads no state, so it is not transmission: people are infected at that rate whoever is infectious. For transmission, multiply by the infectious state (e.g. beta * I); if it is meant (a force of infection from outside), give acquisition=True
+  Note: "fp" runs with a step of years(0.0833333), longer than 28 days: children face death rates for half the step they are born in, and are years(0.0833333) old at the next, so neonatal_death (deaths within 28 days) counts only the deaths in that first half step. Use a step of a week or less for neonatal and infant deaths
+  Note: fp: women pregnant at the start, conceived over the 9 steps before it (burnin=True)</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
-  self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2000 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2001 (12/241) (0.32 s)  •——————————————————— 5%
-  Running 2002 (24/241) (0.67 s)  ••—————————————————— 10%
-  Running 2003 (36/241) (1.03 s)  •••————————————————— 15%
-  Running 2004 (48/241) (1.39 s)  ••••———————————————— 20%
-  Running 2005 (60/241) (1.78 s)  •••••——————————————— 25%
-  Running 2006 (72/241) (2.18 s)  ••••••—————————————— 30%
-  Running 2007 (84/241) (2.60 s)  •••••••————————————— 35%
-  Running 2008 (96/241) (3.02 s)  ••••••••———————————— 40%
-  Running 2009 (108/241) (3.45 s)  •••••••••——————————— 45%
-  Running 2010 (120/241) (3.90 s)  ••••••••••—————————— 50%
-  Running 2011 (132/241) (4.35 s)  •••••••••••————————— 55%
-  Running 2012 (144/241) (4.83 s)  ••••••••••••———————— 60%
-  Running 2013 (156/241) (5.31 s)  •••••••••••••——————— 65%
-  Running 2014 (168/241) (5.79 s)  ••••••••••••••—————— 70%
-  Running 2015 (180/241) (6.29 s)  •••••••••••••••————— 75%
-  Running 2016 (192/241) (6.81 s)  ••••••••••••••••———— 80%
-  Running 2017 (204/241) (7.31 s)  •••••••••••••••••——— 85%
-  Running 2018 (216/241) (7.83 s)  ••••••••••••••••••—— 90%
-  Running 2019 (228/241) (8.36 s)  •••••••••••••••••••— 95%
-  Running 2020 (240/241) (8.90 s)  •••••••••••••••••••• 100%
-</code></pre>
+<div class="cell-output cell-output-display">
+<pre><code>  Done in 3.6 s</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>Sim(n=10000; 2000—2020; demographics=fp, deaths; connectors=contraception, edu)</code></pre>
+<pre><code>Sim(n=10000; years(2000)—years(2020); demographics=fp, deaths; connectors=contraception, edu)</code></pre>
 </div>
 </div>
 </section>
 <section id="inspecting-results" class="level1">
 <h1>Inspecting results</h1>
-<p>Running the simulation will generate a results [dictionary] <code>sim.results</code>. A dictionary is simply collection of items, and you can access the values of results using different ‘key’ words. Almost all of the results relevant for FPsim are stored under the key ‘fp’; for example, the number of pregnancies over time can be found using <code>sim.results.fp['pregnancies']</code>. Execute the code below:</p>
-<div id="1c0a3672" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sim.results.fp[<span class="st">'pregnancies'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Running the simulation will generate a results [dictionary] <code>sim.results</code>. A dictionary is simply collection of items, and you can access the values of results using different ‘key’ words. Almost all of the results relevant for FPsim are stored under the key ‘fp’; for example, the number of pregnancies over time can be found using <code>sim.results.fp['conception']</code>. Execute the code below:</p>
+<div id="c6ff3d7a" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>sim.results.fp[<span class="st">'conception'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-<pre><code>Result(fp.pregnancies):
-array([ 47.  51.  82.  90.  84.  98.  94.  81.  75.  68.  61.  71.  67.  58.
-  69.  71.  60.  64.  84.  71.  86.  81.  70.  73.  76.  81.  65.  67.
-  68.  78.  77.  79.  89.  83.  81.  87.  68.  75.  78.  77.  76.  83.
-  79.  66.  77.  87.  74.  90.  80.  67.  69.  96.  83.  84.  85.  88.
-  67.  73.  75.  85.  73.  86.  78.  76.  77.  66.  71.  82.  96.  80.
-  71.  82.  68.  91.  81.  55.  72.  87.  77.  67.  70.  84.  68.  72.
-  71.  72. 108.  71.  72.  94.  74.  61.  81.  87.  78.  63.  62.  57.
-  63.  60.  90.  82.  74.  64.  67.  71.  77.  74.  70.  69.  73.  59.
-  67.  58.  73.  62.  79.  76.  88.  69.  70.  78.  69.  61.  71.  59.
-  63.  59.  69.  72.  73.  58.  64.  58.  79.  65.  58.  67.  73.  57.
-  76.  78.  61.  74.  69.  60.  79.  66.  84.  54.  62.  59.  78.  59.
-  71.  66.  61.  70.  69.  74.  70.  68.  61.  59.  57.  69.  68.  59.
-  62.  63.  78.  61.  67.  71.  68.  59.  59.  61.  72.  61.  77.  62.
-  78.  62.  64.  75.  61.  54.  74.  53.  59.  65.  63.  62.  69.  53.
-  78.  67.  66.  73.  68.  75.  68.  71.  68.  74.  58.  82.  60.  56.
-  56.  72.  73.  62.  67.  71.  65.  64.  70.  75.  75.  57.  76.  72.
-  80.  73.  57.  66.  77.  70.  59.  81.  69.  58.  95.  81.  80.  60.
-  79.  77.  62.])</code></pre>
+<pre><code>FlowResult(fp.conception):
+array([105.  96.  74.  62.  82.  57.  80.  99.  82.  63.  49.  64.  69. 104.
+  78.  78.  81.  84.  89.  86.  85.  64.  75.  65.  85.  70.  81.  79.
+  75.  75.  81.  95.  91.  89.  88. 101.  67.  75.  77.  72.  79.  71.
+  62.  76.  73.  63.  73. 100.  91.  73.  79.  84.  79.  84.  76.  78.
+  78.  67.  73.  67.  80.  83.  87.  63.  79.  68.  78.  77.  63.  81.
+  75.  77.  72.  76.  77.  80.  86.  69.  63.  72.  80.  75.  66.  66.
+  65.  81.  78.  64.  80.  76.  76.  77.  72.  81.  87.  64.  60.  73.
+  63.  69.  91.  61.  79.  72.  66.  85.  82.  65.  74.  63.  74.  66.
+  81.  68.  63.  69.  67.  69.  67.  84.  79.  58.  62.  67.  81.  73.
+  73.  67.  62.  69.  64.  60.  67.  62.  63.  67.  75.  55.  68.  77.
+  65.  58.  57.  57.  65.  74.  69.  74.  65.  73.  59.  64.  54.  61.
+  87.  52.  57.  60.  58.  64.  60.  62.  65.  68.  71.  56.  68.  63.
+  75.  52.  60.  68.  68.  57.  53.  71.  65.  45.  84.  68.  64.  44.
+  57.  60.  54.  74.  73.  62.  68.  66.  72.  60.  61.  55.  67.  42.
+  63.  54.  60.  45.  59.  51.  72.  69.  59.  69.  70.  76.  55.  53.
+  49.  60.  60.  51.  60.  61.  48.  47.  51.  50.  48.  62.  48.  53.
+  56.  61.  46.  59.  65.  44.  57.  47.  46.  48.  48.  44.  31.  52.
+  52.  45.  43.])</code></pre>
 </div>
 </div>
 <p>If you want to see all the ‘keys’ that are available in the results dictionary you can use</p>
-<div id="0d01b256" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">list_available_results</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="da34fe83" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">list_available_results</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
 <pre>Result keys:
+<span class="ansi-blue-fg">  alive                               </span>
+<span class="ansi-blue-fg">  birth                               </span>
 <span class="ansi-blue-fg">  contraception.acpr                  </span>
 <span class="ansi-blue-fg">  contraception.cpr                   </span>
 <span class="ansi-blue-fg">  contraception.mcpr                  </span>
@@ -743,62 +703,55 @@ array([ 47.  51.  82.  90.  84.  98.  94.  81.  75.  68.  61.  71.  67.  58.
 <span class="ansi-blue-fg">  contraception.n_non_users           </span>
 <span class="ansi-blue-fg">  contraception.n_users               </span>
 <span class="ansi-blue-fg">  cum_deaths                          </span>
+<span class="ansi-blue-fg">  death                               </span>
 <span class="ansi-blue-fg">  deaths.cmr                          </span>
-<span class="ansi-blue-fg">  deaths.cumulative                   </span>
-<span class="ansi-blue-fg">  deaths.new                          </span>
+<span class="ansi-blue-fg">  deaths.death                        </span>
+<span class="ansi-blue-fg">  edu.completed                       </span>
+<span class="ansi-blue-fg">  edu.dropped                         </span>
+<span class="ansi-blue-fg">  edu.in_school                       </span>
+<span class="ansi-blue-fg">  edu.interrupted                     </span>
 <span class="ansi-blue-fg">  edu.mean_attainment                 </span>
 <span class="ansi-blue-fg">  edu.mean_objective                  </span>
-<span class="ansi-blue-fg">  edu.n_completed                     </span>
-<span class="ansi-blue-fg">  edu.n_dropped                       </span>
-<span class="ansi-blue-fg">  edu.n_in_school                     </span>
-<span class="ansi-blue-fg">  edu.n_interrupted                   </span>
-<span class="ansi-blue-fg">  edu.n_started                       </span>
 <span class="ansi-blue-fg">  edu.prop_completed                  </span>
 <span class="ansi-blue-fg">  edu.prop_dropped                    </span>
 <span class="ansi-blue-fg">  edu.prop_in_school                  </span>
-<span class="ansi-blue-fg">  fp.abortions                        </span>
-<span class="ansi-blue-fg">  fp.births                           </span>
+<span class="ansi-blue-fg">  edu.started                         </span>
+<span class="ansi-blue-fg">  female                              </span>
+<span class="ansi-blue-fg">  fp.NP                               </span>
+<span class="ansi-blue-fg">  fp.P                                </span>
+<span class="ansi-blue-fg">  fp.abortion                         </span>
+<span class="ansi-blue-fg">  fp.antepartum                       </span>
+<span class="ansi-blue-fg">  fp.birth                            </span>
 <span class="ansi-blue-fg">  fp.cbr                              </span>
-<span class="ansi-blue-fg">  fp.contra_access                    </span>
+<span class="ansi-blue-fg">  fp.conception                       </span>
+<span class="ansi-blue-fg">  fp.delivery                         </span>
 <span class="ansi-blue-fg">  fp.ever_used_contra                 </span>
+<span class="ansi-blue-fg">  fp.fertility_intent                 </span>
+<span class="ansi-blue-fg">  fp.fetal                            </span>
 <span class="ansi-blue-fg">  fp.imr                              </span>
-<span class="ansi-blue-fg">  fp.infant_deaths                    </span>
-<span class="ansi-blue-fg">  fp.maternal_deaths                  </span>
+<span class="ansi-blue-fg">  fp.infant_mortality                 </span>
+<span class="ansi-blue-fg">  fp.infertile                        </span>
+<span class="ansi-blue-fg">  fp.intent_to_use                    </span>
+<span class="ansi-blue-fg">  fp.lactating                        </span>
+<span class="ansi-blue-fg">  fp.lam                              </span>
+<span class="ansi-blue-fg">  fp.maternal_death                   </span>
 <span class="ansi-blue-fg">  fp.method_failures                  </span>
-<span class="ansi-blue-fg">  fp.miscarriages                     </span>
+<span class="ansi-blue-fg">  fp.miscarriage                      </span>
 <span class="ansi-blue-fg">  fp.mmr                              </span>
-<span class="ansi-blue-fg">  fp.n_breastfed                      </span>
-<span class="ansi-blue-fg">  fp.n_breastfeeding                  </span>
-<span class="ansi-blue-fg">  fp.n_carrying_multiple              </span>
-<span class="ansi-blue-fg">  fp.n_ever_used_contra               </span>
-<span class="ansi-blue-fg">  fp.n_fecund                         </span>
-<span class="ansi-blue-fg">  fp.n_fertile                        </span>
-<span class="ansi-blue-fg">  fp.n_fertility_intent               </span>
-<span class="ansi-blue-fg">  fp.n_infertile                      </span>
-<span class="ansi-blue-fg">  fp.n_intent_to_use                  </span>
-<span class="ansi-blue-fg">  fp.n_lam                            </span>
-<span class="ansi-blue-fg">  fp.n_on_contra                      </span>
-<span class="ansi-blue-fg">  fp.n_partnered                      </span>
-<span class="ansi-blue-fg">  fp.n_pregnant                       </span>
-<span class="ansi-blue-fg">  fp.n_preterm                        </span>
-<span class="ansi-blue-fg">  fp.n_sexual_debut                   </span>
-<span class="ansi-blue-fg">  fp.n_sexually_active                </span>
-<span class="ansi-blue-fg">  fp.n_susceptible                    </span>
-<span class="ansi-blue-fg">  fp.n_very_preterm                   </span>
-<span class="ansi-blue-fg">  fp.neonatal_deaths                  </span>
-<span class="ansi-blue-fg">  fp.new_users                        </span>
-<span class="ansi-blue-fg">  fp.nonpostpartum                    </span>
+<span class="ansi-blue-fg">  fp.neonatal_death                   </span>
+<span class="ansi-blue-fg">  fp.on_contra                        </span>
 <span class="ansi-blue-fg">  fp.p_short_interval                 </span>
-<span class="ansi-blue-fg">  fp.pregnancies                      </span>
+<span class="ansi-blue-fg">  fp.preterm                          </span>
 <span class="ansi-blue-fg">  fp.preterm_rate                     </span>
+<span class="ansi-blue-fg">  fp.sexual_debut                     </span>
+<span class="ansi-blue-fg">  fp.sexually_active                  </span>
 <span class="ansi-blue-fg">  fp.short_intervals                  </span>
-<span class="ansi-blue-fg">  fp.stillbirths                      </span>
+<span class="ansi-blue-fg">  fp.stillbirth                       </span>
 <span class="ansi-blue-fg">  fp.switchers                        </span>
 <span class="ansi-blue-fg">  fp.tfr                              </span>
 <span class="ansi-blue-fg">  fp.total_births                     </span>
-<span class="ansi-blue-fg">  n_alive                             </span>
-<span class="ansi-blue-fg">  n_female                            </span>
-<span class="ansi-blue-fg">  n_urban                             </span>
+<span class="ansi-blue-fg">  fp.unborn                           </span>
+<span class="ansi-blue-fg">  fp.very_preterm                     </span>
 <span class="ansi-blue-fg">  n_wq1                               </span>
 <span class="ansi-blue-fg">  n_wq2                               </span>
 <span class="ansi-blue-fg">  n_wq3                               </span>
@@ -806,6 +759,7 @@ array([ 47.  51.  82.  90.  84.  98.  94.  81.  75.  68.  61.  71.  67.  58.
 <span class="ansi-blue-fg">  n_wq5                               </span>
 <span class="ansi-blue-fg">  new_deaths                          </span>
 <span class="ansi-blue-fg">  new_emigrants                       </span>
+<span class="ansi-blue-fg">  urban                               </span>
 
 </pre>
 </div>
@@ -815,85 +769,43 @@ array([ 47.  51.  82.  90.  84.  98.  94.  81.  75.  68.  61.  71.  67.  58.
 <section id="slightly-different-way-of-defining-parameters" class="level1">
 <h1>Slightly different way of defining parameters</h1>
 <p>You can also specify different parameters by specifyuing them directly as arguments in the simulation object:</p>
-<div id="fed4c81e" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">n_agents</span><span class="op">=</span><span class="fl">10e3</span>, <span class="va">location</span><span class="op">=</span><span class="st">'kenya'</span>, <span class="va">start_year</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">end_year</span><span class="op">=</span><span class="dv">2020</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="4b75f2e4" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">n_agents</span><span class="op">=</span><span class="fl">10e3</span>, <span class="va">location</span><span class="op">=</span><span class="st">'kenya'</span>, <span class="va">start_year</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">end_year</span><span class="op">=</span><span class="dv">2020</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...
-Initializing sim with 10000 agents</code></pre>
+Sim: fp, deaths, contraception, edu, as 10,000 agents, years 2000 to 2020
+  Running as agents: P.time_in is a clock, which only agents keep
+  Note: conception (NP &gt;&gt; P) has a rate that reads no state, so it is not transmission: people are infected at that rate whoever is infectious. For transmission, multiply by the infectious state (e.g. beta * I); if it is meant (a force of infection from outside), give acquisition=True
+  Note: "fp" runs with a step of years(0.0833333), longer than 28 days: children face death rates for half the step they are born in, and are years(0.0833333) old at the next, so neonatal_death (deaths within 28 days) counts only the deaths in that first half step. Use a step of a week or less for neonatal and infant deaths
+  Note: fp: women pregnant at the start, conceived over the 9 steps before it (burnin=True)</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
-  self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2000 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2001 (12/241) (0.32 s)  •——————————————————— 5%
-  Running 2002 (24/241) (0.66 s)  ••—————————————————— 10%
-  Running 2003 (36/241) (1.01 s)  •••————————————————— 15%
-  Running 2004 (48/241) (1.37 s)  ••••———————————————— 20%
-  Running 2005 (60/241) (1.76 s)  •••••——————————————— 25%
-  Running 2006 (72/241) (2.16 s)  ••••••—————————————— 30%
-  Running 2007 (84/241) (2.56 s)  •••••••————————————— 35%
-  Running 2008 (96/241) (2.97 s)  ••••••••———————————— 40%
-  Running 2009 (108/241) (3.40 s)  •••••••••——————————— 45%
-  Running 2010 (120/241) (3.83 s)  ••••••••••—————————— 50%
-  Running 2011 (132/241) (4.28 s)  •••••••••••————————— 55%
-  Running 2012 (144/241) (4.75 s)  ••••••••••••———————— 60%
-  Running 2013 (156/241) (5.22 s)  •••••••••••••——————— 65%
-  Running 2014 (168/241) (5.69 s)  ••••••••••••••—————— 70%
-  Running 2015 (180/241) (6.18 s)  •••••••••••••••————— 75%
-  Running 2016 (192/241) (6.69 s)  ••••••••••••••••———— 80%
-  Running 2017 (204/241) (7.21 s)  •••••••••••••••••——— 85%
-  Running 2018 (216/241) (7.74 s)  ••••••••••••••••••—— 90%
-  Running 2019 (228/241) (8.26 s)  •••••••••••••••••••— 95%
-  Running 2020 (240/241) (8.80 s)  •••••••••••••••••••• 100%
-</code></pre>
+<div class="cell-output cell-output-display">
+<pre><code>  Done in 3.6 s</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<pre><code>Sim(n=10000; 2000—2020; demographics=fp, deaths; connectors=contraception, edu)</code></pre>
+<pre><code>Sim(n=10000; years(2000)—years(2020); demographics=fp, deaths; connectors=contraception, edu)</code></pre>
 </div>
 </div>
 <p>You can mix and match too – pass in the parameter dictionary (<code>pars</code> defined above) with some default options, and then include other parameters as arguments to the sim. Doing this overrides the equally named parameters in <code>pars</code> because (keyword) arguments take precedence). For example:</p>
-<div id="f651428a" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(pars, <span class="va">n_agents</span><span class="op">=</span><span class="dv">100</span>) <span class="co"># Use parameters defined above, but overrides the value `n_agents` in pars, and uses instead 100 agents, not 10,000</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c3ee139b" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(pars, <span class="va">n_agents</span><span class="op">=</span><span class="dv">100</span>) <span class="co"># Use parameters defined above, but overrides the value `n_agents` in pars, and uses instead 100 agents, not 10,000</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...
-Initializing sim with 100 agents</code></pre>
+Sim: fp, deaths, contraception, edu, as 100 agents, years 2000 to 2020
+  Running as agents: n_agents was given
+  Note: conception (NP &gt;&gt; P) has a rate that reads no state, so it is not transmission: people are infected at that rate whoever is infectious. For transmission, multiply by the infectious state (e.g. beta * I); if it is meant (a force of infection from outside), give acquisition=True
+  Note: "fp" runs with a step of years(0.0833333), longer than 28 days: children face death rates for half the step they are born in, and are years(0.0833333) old at the next, so neonatal_death (deaths within 28 days) counts only the deaths in that first half step. Use a step of a week or less for neonatal and infant deaths
+  Note: fp: women pregnant at the start, conceived over the 9 steps before it (burnin=True)</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
-  self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2000 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2001 (12/241) (0.15 s)  •——————————————————— 5%
-  Running 2002 (24/241) (0.29 s)  ••—————————————————— 10%
-  Running 2003 (36/241) (0.44 s)  •••————————————————— 15%
-  Running 2004 (48/241) (0.58 s)  ••••———————————————— 20%
-  Running 2005 (60/241) (0.73 s)  •••••——————————————— 25%
-  Running 2006 (72/241) (0.86 s)  ••••••—————————————— 30%
-  Running 2007 (84/241) (1.00 s)  •••••••————————————— 35%
-  Running 2008 (96/241) (1.14 s)  ••••••••———————————— 40%
-  Running 2009 (108/241) (1.28 s)  •••••••••——————————— 45%
-  Running 2010 (120/241) (1.41 s)  ••••••••••—————————— 50%
-  Running 2011 (132/241) (1.54 s)  •••••••••••————————— 55%
-  Running 2012 (144/241) (1.68 s)  ••••••••••••———————— 60%
-  Running 2013 (156/241) (1.82 s)  •••••••••••••——————— 65%
-  Running 2014 (168/241) (1.97 s)  ••••••••••••••—————— 70%
-  Running 2015 (180/241) (2.10 s)  •••••••••••••••————— 75%
-  Running 2016 (192/241) (2.24 s)  ••••••••••••••••———— 80%
-  Running 2017 (204/241) (2.37 s)  •••••••••••••••••——— 85%
-  Running 2018 (216/241) (2.50 s)  ••••••••••••••••••—— 90%
-  Running 2019 (228/241) (2.65 s)  •••••••••••••••••••— 95%
-  Running 2020 (240/241) (2.80 s)  •••••••••••••••••••• 100%
-</code></pre>
+<div class="cell-output cell-output-display">
+<pre><code>  Done in 1.1 s</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code>Sim(n=100; 2000—2020; demographics=fp, deaths; connectors=contraception, edu)</code></pre>
+<pre><code>Sim(n=100; years(2000)—years(2020); demographics=fp, deaths; connectors=contraception, edu)</code></pre>
 </div>
 </div>
 <p>Now you know how to run a basic simulation in FPsim and change the parameters. Now let’s take a look at the output of the sim.</p>
@@ -910,27 +822,27 @@ Initializing sim with 100 agents</code></pre>
 <li><i>‘mortality’</i> will plot mortality-related outcomes <br></li>
 <li><i>‘method’</i> plots the method mix over time <br></li>
 </ul>
-<div id="01e6d513" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>() <span class="co"># the default</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="st">'cpr'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="db467d56" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>() <span class="co"># the default</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="st">'cpr'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="T1_intro_files/figure-html/cell-9-output-1.png" width="1298" height="964" class="figure-img"></p>
+<p><img src="T1_intro_files/figure-html/cell-9-output-1.png" width="1306" height="964" class="figure-img"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="T1_intro_files/figure-html/cell-9-output-2.png" width="1298" height="964" class="figure-img"></p>
+<p><img src="T1_intro_files/figure-html/cell-9-output-2.png" width="1293" height="964" class="figure-img"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 <figure class="figure">
-<p><img src="T1_intro_files/figure-html/cell-9-output-3.png" width="1298" height="964" class="figure-img"></p>
+<p><img src="T1_intro_files/figure-html/cell-9-output-3.png" width="1293" height="964" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1509,7 +1421,7 @@ Initializing sim with 100 agents</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for FPsim v3.6.0 (2026-11-01).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for FPsim v3.7.0 (2026-12-10).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fpsim/fpsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

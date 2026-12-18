@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-2ea75f15572b8e2720df5d9910bedce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-bff7355106e62d1e90b464c12b24e902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -397,12 +397,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/arrays.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">arrays</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../api/calibration.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">calibration</span></a>
   </div>
@@ -528,6 +522,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#fpsim.methods.ContraceptiveChoice.init_post" id="toc-fpsim.methods.ContraceptiveChoice.init_post" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.init_post">init_post</a></li>
   <li><a href="#fpsim.methods.ContraceptiveChoice.init_results" id="toc-fpsim.methods.ContraceptiveChoice.init_results" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.init_results">init_results</a></li>
   <li><a href="#fpsim.methods.ContraceptiveChoice.make_empty_method_choice_pars" id="toc-fpsim.methods.ContraceptiveChoice.make_empty_method_choice_pars" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.make_empty_method_choice_pars">make_empty_method_choice_pars</a></li>
+  <li><a href="#fpsim.methods.ContraceptiveChoice.record_states" id="toc-fpsim.methods.ContraceptiveChoice.record_states" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.record_states">record_states</a></li>
   <li><a href="#fpsim.methods.ContraceptiveChoice.renormalize_method_choice_pars" id="toc-fpsim.methods.ContraceptiveChoice.renormalize_method_choice_pars" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.renormalize_method_choice_pars">renormalize_method_choice_pars</a></li>
   <li><a href="#fpsim.methods.ContraceptiveChoice.set_init_dist" id="toc-fpsim.methods.ContraceptiveChoice.set_init_dist" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.set_init_dist">set_init_dist</a></li>
   <li><a href="#fpsim.methods.ContraceptiveChoice.set_method" id="toc-fpsim.methods.ContraceptiveChoice.set_method" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.set_method">set_method</a></li>
@@ -535,7 +530,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#fpsim.methods.ContraceptiveChoice.start_contra" id="toc-fpsim.methods.ContraceptiveChoice.start_contra" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.start_contra">start_contra</a></li>
   <li><a href="#fpsim.methods.ContraceptiveChoice.update_contra" id="toc-fpsim.methods.ContraceptiveChoice.update_contra" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.update_contra">update_contra</a></li>
   <li><a href="#fpsim.methods.ContraceptiveChoice.update_intent_to_use" id="toc-fpsim.methods.ContraceptiveChoice.update_intent_to_use" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.update_intent_to_use">update_intent_to_use</a></li>
-  <li><a href="#fpsim.methods.ContraceptiveChoice.update_results" id="toc-fpsim.methods.ContraceptiveChoice.update_results" class="nav-link" data-scroll-target="#fpsim.methods.ContraceptiveChoice.update_results">update_results</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#fpsim.methods.Method" id="toc-fpsim.methods.Method" class="nav-link" data-scroll-target="#fpsim.methods.Method">Method</a>
@@ -544,7 +538,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#note" id="toc-note" class="nav-link" data-scroll-target="#note">Note</a></li>
   <li><a href="#methods-1" id="toc-methods-1" class="nav-link" data-scroll-target="#methods-1">Methods</a>
   <ul class="collapse">
-  <li><a href="#fpsim.methods.Method.expon_scale_callback" id="toc-fpsim.methods.Method.expon_scale_callback" class="nav-link" data-scroll-target="#fpsim.methods.Method.expon_scale_callback">expon_scale_callback</a></li>
+  <li><a href="#fpsim.methods.Method.expon_mean_callback" id="toc-fpsim.methods.Method.expon_mean_callback" class="nav-link" data-scroll-target="#fpsim.methods.Method.expon_mean_callback">expon_mean_callback</a></li>
   <li><a href="#fpsim.methods.Method.gamma_scale_callback" id="toc-fpsim.methods.Method.gamma_scale_callback" class="nav-link" data-scroll-target="#fpsim.methods.Method.gamma_scale_callback">gamma_scale_callback</a></li>
   <li><a href="#fpsim.methods.Method.llogis_scale_callback" id="toc-fpsim.methods.Method.llogis_scale_callback" class="nav-link" data-scroll-target="#fpsim.methods.Method.llogis_scale_callback">llogis_scale_callback</a></li>
   <li><a href="#fpsim.methods.Method.lognorm_mean_callback" id="toc-fpsim.methods.Method.lognorm_mean_callback" class="nav-link" data-scroll-target="#fpsim.methods.Method.lognorm_mean_callback">lognorm_mean_callback</a></li>
@@ -681,6 +675,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
+<td><a href="#fpsim.methods.ContraceptiveChoice.average_dur_use">average_dur_use</a></td>
+<td>The average duration of use of the methods, in steps: a number is in years, and a Starsim distribution’s mean is in steps</td>
+</tr>
+<tr class="even">
 <td><a href="#fpsim.methods.ContraceptiveChoice.n_options">n_options</a></td>
 <td>Number of contraceptive methods defined</td>
 </tr>
@@ -754,36 +752,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Create an empty method_choice_pars structure with zero entries.</td>
 </tr>
 <tr class="odd">
+<td><a href="#fpsim.methods.ContraceptiveChoice.record_states">record_states</a></td>
+<td>Note that we are not including LAM users in mCPR as this model counts</td>
+</tr>
+<tr class="even">
 <td><a href="#fpsim.methods.ContraceptiveChoice.renormalize_method_choice_pars">renormalize_method_choice_pars</a></td>
 <td>Renormalize all probability arrays in method_choice_pars to sum to 1.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fpsim.methods.ContraceptiveChoice.set_init_dist">set_init_dist</a></td>
 <td>If no initial distribution has been provided, use the method_choice_pars to set one.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fpsim.methods.ContraceptiveChoice.set_method">set_method</a></td>
 <td>Wrapper for choosing method and assigning duration of use</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fpsim.methods.ContraceptiveChoice.set_switching_prob">set_switching_prob</a></td>
 <td>Set switching probability from one method to another.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fpsim.methods.ContraceptiveChoice.start_contra">start_contra</a></td>
 <td>Wrapper method to start contraception for a set of users</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fpsim.methods.ContraceptiveChoice.update_contra">update_contra</a></td>
 <td>Update contraceptive choices for a set of users.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fpsim.methods.ContraceptiveChoice.update_intent_to_use">update_intent_to_use</a></td>
 <td>Intent is optional, so pass if not implemented for a given ContraceptiveChoice</td>
-</tr>
-<tr class="even">
-<td><a href="#fpsim.methods.ContraceptiveChoice.update_results">update_results</a></td>
-<td>Note that we are not including LAM users in mCPR as this model counts</td>
 </tr>
 </tbody>
 </table>
@@ -988,52 +986,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">make_empty_method_choice_pars</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Create an empty method_choice_pars structure with zero entries. Useful for creating new simulations without location data.</p>
 </section>
+<section id="fpsim.methods.ContraceptiveChoice.record_states" class="level5">
+<h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.record_states">record_states</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">record_states</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Note that we are not including LAM users in mCPR as this model counts all women passively using LAM but DHS data records only women who self-report LAM which is much lower. Follows the DHS definition of mCPR.</p>
+</section>
 <section id="fpsim.methods.ContraceptiveChoice.renormalize_method_choice_pars" class="level5">
 <h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.renormalize_method_choice_pars">renormalize_method_choice_pars</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">renormalize_method_choice_pars</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">renormalize_method_choice_pars</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Renormalize all probability arrays in method_choice_pars to sum to 1. Replaces Switching.renormalize_all()</p>
 </section>
 <section id="fpsim.methods.ContraceptiveChoice.set_init_dist" class="level5">
 <h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.set_init_dist">set_init_dist</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">set_init_dist</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">set_init_dist</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If no initial distribution has been provided, use the method_choice_pars to set one. The initial distribution will be the probabilities of switching from no method</p>
 </section>
 <section id="fpsim.methods.ContraceptiveChoice.set_method" class="level5">
 <h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.set_method">set_method</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">set_method</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">set_method</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Wrapper for choosing method and assigning duration of use</p>
 </section>
 <section id="fpsim.methods.ContraceptiveChoice.set_switching_prob" class="level5">
 <h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.set_switching_prob">set_switching_prob</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">set_switching_prob</span>(</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    from_method,</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    to_method,</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    value,</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">postpartum</span><span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">age_grp</span><span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">renormalize</span><span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">set_switching_prob</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    from_method,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    to_method,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    value,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">postpartum</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">age_grp</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">renormalize</span><span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Set switching probability from one method to another. Args: from_method (str): Method name to switch from to_method (str): Method name to switch to value (float): Probability value postpartum (int or list or None): Postpartum state(s) (0, 1, or 6). None = all. age_grp (str or list or None): Age group(s). None = all. renormalize (bool): Whether to renormalize after setting</p>
 </section>
 <section id="fpsim.methods.ContraceptiveChoice.start_contra" class="level5">
 <h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.start_contra">start_contra</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">start_contra</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">start_contra</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Wrapper method to start contraception for a set of users</p>
 </section>
 <section id="fpsim.methods.ContraceptiveChoice.update_contra" class="level5">
 <h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.update_contra">update_contra</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">update_contra</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">update_contra</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Update contraceptive choices for a set of users.</p>
 </section>
 <section id="fpsim.methods.ContraceptiveChoice.update_intent_to_use" class="level5">
 <h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.update_intent_to_use">update_intent_to_use</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">update_intent_to_use</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">update_intent_to_use</span>(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Intent is optional, so pass if not implemented for a given ContraceptiveChoice</p>
-</section>
-<section id="fpsim.methods.ContraceptiveChoice.update_results" class="level5">
-<h5 class="anchored" data-anchor-id="fpsim.methods.ContraceptiveChoice.update_results">update_results</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>methods.ContraceptiveChoice.<span class="fu">update_results</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Note that we are not including LAM users in mCPR as this model counts all women passively using LAM but DHS data records only women who self-report LAM which is much lower. Follows the DHS definition of mCPR.</p>
 </section>
 </section>
 </section>
@@ -1121,7 +1119,7 @@ import starsim as ss
 import fpsim.methods as fpm
 
 dmpasc = fpm.Method(name='dmpasc', label='DMPA-SC', efficacy=0.983, modern=True,
-                    dur_use=ss.lognorm_ex(ss.years(2), ss.years(1)))
+                    dur_use=ss.lognormal(ss.years(2), ss.years(1)))
 ```</code></pre>
 </section>
 <section id="note" class="level4 doc-section doc-section-note">
@@ -1139,7 +1137,7 @@ dmpasc = fpm.Method(name='dmpasc', label='DMPA-SC', efficacy=0.983, modern=True,
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="#fpsim.methods.Method.expon_scale_callback">expon_scale_callback</a></td>
+<td><a href="#fpsim.methods.Method.expon_mean_callback">expon_mean_callback</a></td>
 <td>Sample from exponential distribution with age factors</td>
 </tr>
 <tr class="even">
@@ -1164,9 +1162,9 @@ dmpasc = fpm.Method(name='dmpasc', label='DMPA-SC', efficacy=0.983, modern=True,
 </tr>
 </tbody>
 </table>
-<section id="fpsim.methods.Method.expon_scale_callback" class="level5">
-<h5 class="anchored" data-anchor-id="fpsim.methods.Method.expon_scale_callback">expon_scale_callback</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>methods.Method.<span class="fu">expon_scale_callback</span>(sim, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="fpsim.methods.Method.expon_mean_callback" class="level5">
+<h5 class="anchored" data-anchor-id="fpsim.methods.Method.expon_mean_callback">expon_mean_callback</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>methods.Method.<span class="fu">expon_mean_callback</span>(sim, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Sample from exponential distribution with age factors</p>
 </section>
 <section id="fpsim.methods.Method.gamma_scale_callback" class="level5">
@@ -1240,7 +1238,7 @@ import fpsim.methods as fpm
 
 methods = fpm.make_methods()
 methods += fpm.Method(name='dmpasc', label='DMPA-SC', efficacy=0.983, modern=True,
-                      dur_use=ss.lognorm_ex(ss.years(2), ss.years(1)))
+                      dur_use=ss.lognormal(ss.years(2), ss.years(1)))
 sim = fp.Sim(location='kenya', contraception_module=fpm.RandomChoice(methods=methods))
 ```</code></pre>
 </section>
@@ -2127,7 +2125,7 @@ print(list(methods.keys()))  # ['none', 'pill', 'iud', 'inj', ...]
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for FPsim v3.6.0 (2026-11-01).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for FPsim v3.7.0 (2026-12-10).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fpsim/fpsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

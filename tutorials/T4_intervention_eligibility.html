@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-2ea75f15572b8e2720df5d9910bedce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-bff7355106e62d1e90b464c12b24e902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -575,13 +575,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>At this point, you should now be able to run multiple simulations with distinct interventions, using default or custom parameters and plot the results. So far we’ve seen interventions that target a model parameter. Now we will see how we can we specify a function that tells FPsim who will receive the intervention. First, import the model and set your default settings.</p>
-<div id="f22cdcd5" class="cell" data-execution_count="1">
+<div id="f70b8507" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> fpsim <span class="im">as</span> fp      <span class="co"># Main FPsim module</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc     <span class="co"># For utilities</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss    <span class="co"># For running multiple sims in parallel</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt  <span class="co"># For plotting</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="ed48f2a8" class="cell" data-execution_count="2">
+<div id="92980389" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>location <span class="op">=</span> <span class="st">'kenya'</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span>   <span class="op">=</span> <span class="dv">1_000</span>,</span>
@@ -592,7 +592,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now, we will modify a ‘state’ value of all eligible women. To see all the states you can select based on, run this code:</p>
-<div id="840f2f4e" class="cell" data-execution_count="3">
+<div id="d125fd09" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fpsim.defaults <span class="im">import</span> fpmod_states</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, state <span class="kw">in</span> <span class="bu">enumerate</span>(fpmod_states): <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>state<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -610,30 +610,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 11: fated_debut
 12: first_birth_age
 13: n_births
-14: n_abortions
-15: n_twinbirths
-16: months_inactive
-17: twin_uid
-18: dur_breastfeed_total
-19: ti_last_delivery
-20: ti_live_birth
-21: ti_stillbirth
-22: ti_miscarriage
-23: ti_abortion
-24: personal_fecundity
-25: birth_ages
-26: stillborn_ages
-27: miscarriage_ages
-28: abortion_ages
-29: partnered
-30: partnership_age</code></pre>
+14: n_stillbirths
+15: n_miscarriages
+16: n_abortions
+17: n_twinbirths
+18: months_inactive
+19: ti_stillbirth
+20: ti_miscarriage
+21: ti_abortion
+22: personal_fecundity
+23: birth_ages
+24: stillborn_ages
+25: miscarriage_ages
+26: abortion_ages</code></pre>
 </div>
 </div>
 <section id="increase-the-number-of-women-who-have-education" class="level2">
 <h2 class="anchored" data-anchor-id="increase-the-number-of-women-who-have-education">Increase the number of women who have education</h2>
 <p>The <a href="../api/interventions.html#fpsim.interventions.change_people_state" title="0"><code>change_people_state</code></a> intervention can be used to change ‘states’ or attributes of women. The states you can change are the same list of target states from above. Let’s see what would hapen if we increase education. In FPsim, education is defined based on an education objective and education attainment. The education objective is given to each woman when she enters the model. During her school age years, she gains one year of educationl attainment each year until she reaches her objective. This trajectory can be interrupted if she experiences a pregnancy during those years.</p>
 <p>First, we will identify our eligible subpopulation for this intervention. In this case, we are selecting all women who have a goal to achieve at least one year of education.</p>
-<div id="be5096b5" class="cell" data-execution_count="4">
+<div id="43d91470" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">select_undereducated</span>(sim):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Select women who have a goal to achieve at least 1 year of education """</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    is_eligible <span class="op">=</span> ((sim.people.female) <span class="op">&amp;</span></span>
@@ -642,7 +638,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> is_eligible</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now, define a baseline simulation, s0, with no changes.</p>
-<div id="6e89d53d" class="cell" data-execution_count="5">
+<div id="d864ff4c" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>edu <span class="op">=</span> fp.<span class="fu">Education</span>(<span class="va">location</span><span class="op">=</span>location)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>s0 <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">education_module</span><span class="op">=</span>edu, <span class="va">label</span><span class="op">=</span><span class="st">'Baseline'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -651,7 +647,7 @@ Applying calibration parameters for kenya...</code></pre>
 </div>
 </div>
 <p>Next, we define our education change intervention. This intervention finds all of the eligible women (those with a goal of achieveing at least 1 year of education), and gives all of them 15 years of education, starting in the year 2010. We define a simulation, s1, with this educaiton intervention.</p>
-<div id="fae51c05" class="cell" data-execution_count="6">
+<div id="5228c029" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>change_education <span class="op">=</span> fp.<span class="fu">change_people_state</span>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'edu.attainment'</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                        <span class="va">eligibility</span><span class="op">=</span>select_undereducated,</span>
@@ -669,56 +665,22 @@ Applying calibration parameters for kenya...</code></pre>
 </div>
 </div>
 <p>Run a multile simulation run with msim to get the results of both of these simulations.</p>
-<div id="2de39301" class="cell" data-execution_count="7">
+<div id="b27fc371" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">MultiSim</span>(<span class="va">sims</span><span class="op">=</span>[s0, s1])</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">run</span>(<span class="va">parallel</span><span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">run</span>(<span class="va">workers</span><span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>s0, s1 <span class="op">=</span> msim.sims</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim "Baseline" with 1000 agents</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
-  self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running "Baseline": 2000 ( 0/145) (0.00 s)  ———————————————————— 1%
-  Running "Baseline": 2001 (12/145) (0.19 s)  •——————————————————— 9%
-  Running "Baseline": 2002 (24/145) (0.38 s)  •••————————————————— 17%
-  Running "Baseline": 2003 (36/145) (0.58 s)  •••••——————————————— 26%
-  Running "Baseline": 2004 (48/145) (0.78 s)  ••••••—————————————— 34%
-  Running "Baseline": 2005 (60/145) (0.98 s)  ••••••••———————————— 42%
-  Running "Baseline": 2006 (72/145) (1.18 s)  ••••••••••—————————— 50%
-  Running "Baseline": 2007 (84/145) (1.39 s)  •••••••••••————————— 59%
-  Running "Baseline": 2008 (96/145) (1.60 s)  •••••••••••••——————— 67%
-  Running "Baseline": 2009 (108/145) (1.81 s)  •••••••••••••••————— 75%
-  Running "Baseline": 2010 (120/145) (2.03 s)  ••••••••••••••••———— 83%
-  Running "Baseline": 2011 (132/145) (2.25 s)  ••••••••••••••••••—— 92%
-  Running "Baseline": 2012 (144/145) (2.48 s)  •••••••••••••••••••• 100%
-
-Initializing sim "Increased education" with 1000 agents
-  Running "Increased education": 2000 ( 0/145) (0.00 s)  ———————————————————— 1%
-  Running "Increased education": 2001 (12/145) (0.19 s)  •——————————————————— 9%
-  Running "Increased education": 2002 (24/145) (0.37 s)  •••————————————————— 17%
-  Running "Increased education": 2003 (36/145) (0.57 s)  •••••——————————————— 26%
-  Running "Increased education": 2004 (48/145) (0.77 s)  ••••••—————————————— 34%
-  Running "Increased education": 2005 (60/145) (0.97 s)  ••••••••———————————— 42%
-  Running "Increased education": 2006 (72/145) (1.18 s)  ••••••••••—————————— 50%
-  Running "Increased education": 2007 (84/145) (1.39 s)  •••••••••••————————— 59%
-  Running "Increased education": 2008 (96/145) (1.60 s)  •••••••••••••——————— 67%
-  Running "Increased education": 2009 (108/145) (1.82 s)  •••••••••••••••————— 75%
-  Running "Increased education": 2010 (120/145) (2.04 s)  ••••••••••••••••———— 83%
-  Running "Increased education": 2011 (132/145) (2.27 s)  ••••••••••••••••••—— 92%
-  Running "Increased education": 2012 (144/145) (2.50 s)  •••••••••••••••••••• 100%
-</code></pre>
+<div class="cell-output cell-output-display">
+<pre><code>MultiSim: 2 runs of 2 scenarios (Baseline, Increased education)
+  Done in 2.5 s</code></pre>
 </div>
 </div>
 <p>Plot the resulting education levels.</p>
-<div id="942c3c49" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">plot</span>(s0.results.timevec, s0.results.edu.mean_attainment, <span class="va">label</span><span class="op">=</span>s0.label)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">plot</span>(s1.results.timevec, s1.results.edu.mean_attainment, <span class="va">label</span><span class="op">=</span>s1.label)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">ylabel</span>(<span class="st">'Average years of education among women'</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">xlabel</span>(<span class="st">'Year'</span>)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">legend</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="95d6b2d5" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">plot</span>(s0.results.timevec, s0.results.edu.mean_attainment, <span class="va">label</span><span class="op">=</span>s0.label)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">plot</span>(s1.results.timevec, s1.results.edu.mean_attainment, <span class="va">label</span><span class="op">=</span>s1.label)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">ylabel</span>(<span class="st">'Average years of education among women'</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">xlabel</span>(<span class="st">'Year'</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">legend</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1300,7 +1262,7 @@ Initializing sim "Increased education" with 1000 agents
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for FPsim v3.6.0 (2026-11-01).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for FPsim v3.7.0 (2026-12-10).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fpsim/fpsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

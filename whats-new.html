@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-2ea75f15572b8e2720df5d9910bedce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bff7355106e62d1e90b464c12b24e902.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e5bfa8b2599dc91ae6c260b619a8a7a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -514,6 +514,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#whats-new" id="toc-whats-new" class="nav-link active" data-scroll-target="#whats-new">What’s new</a>
   <ul>
+  <li><a href="#version-3.7.0-2026-12-10" id="toc-version-3.7.0-2026-12-10" class="nav-link" data-scroll-target="#version-3.7.0-2026-12-10">Version 3.7.0 (2026-12-10)</a></li>
   <li><a href="#version-3.6.0-2026-11-01" id="toc-version-3.6.0-2026-11-01" class="nav-link" data-scroll-target="#version-3.6.0-2026-11-01">Version 3.6.0 (2026-11-01)</a></li>
   <li><a href="#version-3.5.5-2026-10-03" id="toc-version-3.5.5-2026-10-03" class="nav-link" data-scroll-target="#version-3.5.5-2026-10-03">Version 3.5.5 (2026-10-03)</a></li>
   <li><a href="#version-3.5.4-2026-08-27" id="toc-version-3.5.4-2026-08-27" class="nav-link" data-scroll-target="#version-3.5.4-2026-08-27">Version 3.5.4 (2026-08-27)</a></li>
@@ -636,6 +637,14 @@ ul.task-list li input[type="checkbox"] {
 <section id="whats-new" class="level1">
 <h1>What’s new</h1>
 <p>All notable changes to the codebase are documented in this file. Changes that may result in differences in model output, or are required in order to run an old parameter set with the current version, are flagged with the term “Regression information”.</p>
+<section id="version-3.7.0-2026-12-10" class="level2">
+<h2 class="anchored" data-anchor-id="version-3.7.0-2026-12-10">Version 3.7.0 (2026-12-10)</h2>
+<ul>
+<li>Refactored for use with Starsim 4.0 and above (<code>starsim&gt;=4.0.0</code>).</li>
+<li>The infant mortality rate (<code>imr</code>), like Starsim’s maternal mortality ratio, is the infant deaths over the births when summed over a year.</li>
+<li><em>Regression information</em>: with Starsim 4.0.0, a baby born during a step faces that step’s rates, which moves the baseline results slightly.</li>
+</ul>
+</section>
 <section id="version-3.6.0-2026-11-01" class="level2">
 <h2 class="anchored" data-anchor-id="version-3.6.0-2026-11-01">Version 3.6.0 (2026-11-01)</h2>
 <ul>
@@ -791,7 +800,7 @@ sim = fp.Sim(dataloader=my_data)</code></pre>
 <li>Similarly, results related to contraception are stored in <code>sim.results.contraception</code>, e.g.&nbsp;<code>sim.result.contraception.mcpr</code>.</li>
 <li>Introduces specific distributions for each random event; these distributions are CRN-safe and will eventually move FPsim to a CRN-safe model.</li>
 <li><code>sim.fp_pars</code> is now <code>sim.pars.fp</code>, which will make it consistent with other parameters like <code>sim.pars.hiv</code>.</li>
-<li>Moves the <code>location</code> parameter from the <code>FPPars</code> class to the <a href="./api/parameters.html#fpsim.parameters.SimPars" title="0"><code>SimPars</code></a> class.</li>
+<li>Moves the <code>location</code> parameter from the <a href="./api/parameters.html#fpsim.parameters.FPPars" title="0"><code>FPPars</code></a> class to the <a href="./api/parameters.html#fpsim.parameters.SimPars" title="0"><code>SimPars</code></a> class.</li>
 </ul></li>
 <li><strong>Result tidying</strong>
 <ul>
@@ -822,7 +831,7 @@ sim2 = fp.Sim(pars = dict(prob_use_trend_par=0.3, start=2000))
 sim3 = fp.Sim(contra_pars = dict(prob_use_trend_par=0.3), sim_pars=dict(start=2000))
 sim4 = fp.Sim(start=2000, contraception_module = fp.SimpleChoice(prob_use_trend_par=0.3))</code></pre>
 <ul>
-<li>Refactors parameters.py, so that all FP parameters inherit from Starsim parameter classes. We now have a <a href="./api/parameters.html#fpsim.parameters.SimPars" title="0"><code>SimPars</code></a> class, as well as <code>FPPars</code>, <code>ContraPars</code>, and <a href="./api/education.html#fpsim.education.EduPars" title="0"><code>EduPars</code></a>. When a Sim is created, any parameters passed in by the user will automatically get assigned to the right modules. This also allowed for a notable simplifaction in the parameter validation logic, since Starsim handles that automatically.</li>
+<li>Refactors parameters.py, so that all FP parameters inherit from Starsim parameter classes. We now have a <a href="./api/parameters.html#fpsim.parameters.SimPars" title="0"><code>SimPars</code></a> class, as well as <a href="./api/parameters.html#fpsim.parameters.FPPars" title="0"><code>FPPars</code></a>, <code>ContraPars</code>, and <a href="./api/education.html#fpsim.education.EduPars" title="0"><code>EduPars</code></a>. When a Sim is created, any parameters passed in by the user will automatically get assigned to the right modules. This also allowed for a notable simplifaction in the parameter validation logic, since Starsim handles that automatically.</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/fpsim/fpsim/pull/575">575</a></li>
 </ul>
 </section>
@@ -877,8 +886,8 @@ sim4 = fp.Sim(start=2000, contraception_module = fp.SimpleChoice(prob_use_trend_
 </ul></li>
 <li><p><strong>Array Handling</strong></p>
 <ul>
-<li>Introduced new module: <code>fpsim/arrays.py</code> with a <a href="./api/arrays.html#fpsim.arrays.TwoDimensionalArr" title="0"><code>TwoDimensionalArr</code></a> array class for handling multi-valued attributes (e.g., birth ages).</li>
-<li>Replaced previous handling of multi-valued person states (like <code>birth_ages</code>, <code>stillborn_ages</code>, etc.) with <a href="./api/arrays.html#fpsim.arrays.TwoDimensionalArr" title="0"><code>TwoDimensionalArr</code></a> arrays in <code>fpsim/defaults.py</code>.</li>
+<li>Introduced new module: <code>fpsim/arrays.py</code> with a <code>TwoDimensionalArr</code> array class for handling multi-valued attributes (e.g., birth ages).</li>
+<li>Replaced previous handling of multi-valued person states (like <code>birth_ages</code>, <code>stillborn_ages</code>, etc.) with <code>TwoDimensionalArr</code> arrays in <code>fpsim/defaults.py</code>.</li>
 </ul></li>
 <li><p><strong>Parameter System Overhaul</strong></p>
 <ul>
@@ -910,7 +919,7 @@ sim4 = fp.Sim(start=2000, contraception_module = fp.SimpleChoice(prob_use_trend_
 <li><p><strong>fpsim/defaults.py</strong></p>
 <ul>
 <li>Changed all person state definitions to use StarSim array classes.</li>
-<li>Removed direct use of numpy arrays, replaced with typed StarSim arrays and new <a href="./api/arrays.html#fpsim.arrays.TwoDimensionalArr" title="0"><code>TwoDimensionalArr</code></a>.</li>
+<li>Removed direct use of numpy arrays, replaced with typed StarSim arrays and new <code>TwoDimensionalArr</code>.</li>
 <li>Updated results arrays and lists for new structure.</li>
 </ul></li>
 <li><p><strong>fpsim/education.py</strong></p>
@@ -2221,7 +2230,7 @@ sim4 = fp.Sim(start=2000, contraception_module = fp.SimpleChoice(prob_use_trend_
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for FPsim v3.6.0 (2026-11-01).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for FPsim v3.7.0 (2026-12-10).<br>© 2025, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fpsim/fpsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
