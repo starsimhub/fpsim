@@ -1,40 +1,43 @@
-name: FPsim CI workflow
-on: [pull_request, workflow_call]
+# --- Settings for this repo. The rest of this file is the same in every Starsim model, so change it in all of them or none
+name: FPsim tests
+env:
+  PYTHON: "3.13"
+  INSTALL: pip install -e . -r tests/requirements.txt # Install the package and what the tests need
+  TESTS: cd tests && pytest -v test_*.py -n auto --durations=0 --junitxml=test-results.xml # Run from the repo root; write the results to tests/test-results.xml
+# --- End of settings
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 0 * * *" # Every night at midnight UTC, on main
+  workflow_dispatch:
+
+concurrency: # A new push to a PR cancels its earlier run; runs on main all finish, since a release needs them to pass
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  install_and_test:
+  tests:
+    name: Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix:
-        python-version: [ '3.13' ]
-    name: Install and test
+    timeout-minutes: 15
     steps:
-      - name: Checkout sources
-        uses: actions/checkout@v4
-      - uses: actions/setup-python@master
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
-          python-version: ${{ matrix.python-version }}
-          architecture: x64
-      - name: Install FPsim
-        run: pip install -e .
-      - name: Install tests
-        working-directory: ./tests
-        run: pip install -r requirements.txt
-      - name: Run integration tests
-        working-directory: ./tests
-        run: pytest -v test_*.py -n auto --durations=0 --junitxml=test-results.xml # Run actual tests
-      - name: Upload test results
-        uses: actions/upload-artifact@v4
-        if: failure()
+          python-version: ${{ env.PYTHON }}
+      - name: Install
+        run: ${{ env.INSTALL }}
+      - name: Run the tests
+        env:
+          SCIRIS_BACKEND: agg # No plot windows
+        run: ${{ env.TESTS }}
+      - name: Report the results
+        uses: mikepenz/action-junit-report@v4
+        if: always()
         with:
-          name: test_results
-          path: tests/test-results.xml
-      - name: Upload report
-        uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: report
-          path: tests/regression/report/
+          report_paths: tests/test-results.xml
+
+# --- Extra jobs for this repo (none). Anything below this line is ignored when checking the file against the others

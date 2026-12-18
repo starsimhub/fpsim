@@ -1,3 +1,6 @@
 /.quarto/
 .jupyter_cache/
 **/*.quarto_ipynb
+
+# Quarto extensions, installed by the docs workflows (quarto add sciris/quartopydoc)
+_extensions/
