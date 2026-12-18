@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-886db9e93cfe07519e2d441ee1da90e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-3cefdafd2ba0457161a97bf338b82094.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-886db9e93cfe07519e2d441ee1da90e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-2ea75f15572b8e2720df5d9910bedce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -341,17 +349,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="https://github.com/fpsim/fpsim" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://fpsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T2_intro_to_new_features.html">Understanding contraceptive use</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T2_intro_to_new_features.html">Understanding contraceptive use</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -359,7 +368,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -388,13 +397,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -435,13 +441,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/index.html" class="sidebar-item-text sidebar-link">
@@ -450,13 +453,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Calibration</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Calibration</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/calibration/index.html" class="sidebar-item-text sidebar-link">
@@ -473,13 +473,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Contraception</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Contraception</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/contraception/index.html" class="sidebar-item-text sidebar-link">
@@ -496,13 +493,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Integrated modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Integrated modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/integrated-modeling/index.html" class="sidebar-item-text sidebar-link">
@@ -549,7 +543,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="3">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -559,10 +553,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/fpsim/fpsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T2_intro_to_new_features.html">Understanding contraceptive use</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T2_intro_to_new_features.html">Understanding contraceptive use</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Understanding contraceptive use</h1>
 </div>
@@ -587,70 +581,70 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="standard-contraceptive-choice">Standard contraceptive choice</h2>
 <p>This is the default option for how contraceptive decisions are made in FPsim. Under this option, a woman’s decision about whether to use contraception depends on her age, whether or not she has ever used contraception before, her level of education, her wealth quintile, her parity, and her geographical setting (urban/rural). Data on these variables is available from the Demographic and Health Survey (DHS).</p>
 <p>The snippet below illustrates how to set up and run a simulation using the <a href="../api/methods.html#fpsim.methods.StandardChoice" title="0"><code>StandardChoice</code></a> module.</p>
-<div id="95919639" class="cell" data-execution_count="1">
+<div id="440d74bf" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import FPsim and define the baseline parameters</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> fpsim <span class="im">as</span> fp</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>location <span class="op">=</span> <span class="st">'kenya'</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(location<span class="op">=</span>location, n_agents<span class="op">=</span><span class="dv">500</span>, start_year<span class="op">=</span><span class="dv">1980</span>, end_year<span class="op">=</span><span class="dv">2020</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(<span class="va">location</span><span class="op">=</span>location, <span class="va">n_agents</span><span class="op">=</span><span class="dv">500</span>, <span class="va">start_year</span><span class="op">=</span><span class="dv">1980</span>, <span class="va">end_year</span><span class="op">=</span><span class="dv">2020</span>, <span class="va">seed</span><span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the contraceptive choice module and the education module.</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>choice <span class="op">=</span> fp.StandardChoice(location<span class="op">=</span>location)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>edu <span class="op">=</span> fp.Education(location<span class="op">=</span>location)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>choice <span class="op">=</span> fp.<span class="fu">StandardChoice</span>(<span class="va">location</span><span class="op">=</span>location)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>edu <span class="op">=</span> fp.<span class="fu">Education</span>(<span class="va">location</span><span class="op">=</span>location)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Make and run sim</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> fp.Sim(pars, contraception_module<span class="op">=</span>choice, education_module<span class="op">=</span>edu)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>s.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> fp.<span class="fu">Sim</span>(pars, <span class="va">contraception_module</span><span class="op">=</span>choice, <span class="va">education_module</span><span class="op">=</span>edu)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>s.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...
 Initializing sim with 500 agents</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.17/x64/lib/python3.13/site-packages/starsim/time.py:1961: RuntimeWarning: divide by zero encountered in log1p
+<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
   self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Running 1980 ( 0/481) (0.00 s)  ———————————————————— 0%
-  Running 1981 (12/481) (0.19 s)  ———————————————————— 3%
-  Running 1982 (24/481) (0.38 s)  •——————————————————— 5%
-  Running 1983 (36/481) (0.58 s)  •——————————————————— 8%
-  Running 1984 (48/481) (0.77 s)  ••—————————————————— 10%
-  Running 1985 (60/481) (0.97 s)  ••—————————————————— 13%
-  Running 1986 (72/481) (1.18 s)  •••————————————————— 15%
-  Running 1987 (84/481) (1.37 s)  •••————————————————— 18%
-  Running 1988 (96/481) (1.58 s)  ••••———————————————— 20%
-  Running 1989 (108/481) (1.78 s)  ••••———————————————— 23%
-  Running 1990 (120/481) (1.97 s)  •••••——————————————— 25%
-  Running 1991 (132/481) (2.17 s)  •••••——————————————— 28%
-  Running 1992 (144/481) (2.38 s)  ••••••—————————————— 30%
-  Running 1993 (156/481) (2.58 s)  ••••••—————————————— 33%
-  Running 1994 (168/481) (2.79 s)  •••••••————————————— 35%
-  Running 1995 (180/481) (2.99 s)  •••••••————————————— 38%
-  Running 1996 (192/481) (3.20 s)  ••••••••———————————— 40%
-  Running 1997 (204/481) (3.40 s)  ••••••••———————————— 43%
-  Running 1998 (216/481) (3.62 s)  •••••••••——————————— 45%
-  Running 1999 (228/481) (3.84 s)  •••••••••——————————— 48%
-  Running 2000 (240/481) (4.06 s)  ••••••••••—————————— 50%
-  Running 2001 (252/481) (4.26 s)  ••••••••••—————————— 53%
-  Running 2002 (264/481) (4.44 s)  •••••••••••————————— 55%
-  Running 2003 (276/481) (4.64 s)  •••••••••••————————— 58%
-  Running 2004 (288/481) (4.84 s)  ••••••••••••———————— 60%
-  Running 2005 (300/481) (5.03 s)  ••••••••••••———————— 63%
-  Running 2006 (312/481) (5.24 s)  •••••••••••••——————— 65%
-  Running 2007 (324/481) (5.45 s)  •••••••••••••——————— 68%
-  Running 2008 (336/481) (5.66 s)  ••••••••••••••—————— 70%
-  Running 2009 (348/481) (5.86 s)  ••••••••••••••—————— 73%
-  Running 2010 (360/481) (6.08 s)  •••••••••••••••————— 75%
-  Running 2011 (372/481) (6.29 s)  •••••••••••••••————— 78%
-  Running 2012 (384/481) (6.49 s)  ••••••••••••••••———— 80%
-  Running 2013 (396/481) (6.71 s)  ••••••••••••••••———— 83%
-  Running 2014 (408/481) (6.93 s)  •••••••••••••••••——— 85%
-  Running 2015 (420/481) (7.15 s)  •••••••••••••••••——— 88%
-  Running 2016 (432/481) (7.37 s)  ••••••••••••••••••—— 90%
-  Running 2017 (444/481) (7.62 s)  ••••••••••••••••••—— 93%
-  Running 2018 (456/481) (7.84 s)  •••••••••••••••••••— 95%
-  Running 2019 (468/481) (8.08 s)  •••••••••••••••••••— 98%
-  Running 2020 (480/481) (8.31 s)  •••••••••••••••••••• 100%
+  Running 1981 (12/481) (0.18 s)  ———————————————————— 3%
+  Running 1982 (24/481) (0.35 s)  •——————————————————— 5%
+  Running 1983 (36/481) (0.54 s)  •——————————————————— 8%
+  Running 1984 (48/481) (0.73 s)  ••—————————————————— 10%
+  Running 1985 (60/481) (0.92 s)  ••—————————————————— 13%
+  Running 1986 (72/481) (1.11 s)  •••————————————————— 15%
+  Running 1987 (84/481) (1.29 s)  •••————————————————— 18%
+  Running 1988 (96/481) (1.49 s)  ••••———————————————— 20%
+  Running 1989 (108/481) (1.68 s)  ••••———————————————— 23%
+  Running 1990 (120/481) (1.87 s)  •••••——————————————— 25%
+  Running 1991 (132/481) (2.06 s)  •••••——————————————— 28%
+  Running 1992 (144/481) (2.26 s)  ••••••—————————————— 30%
+  Running 1993 (156/481) (2.45 s)  ••••••—————————————— 33%
+  Running 1994 (168/481) (2.64 s)  •••••••————————————— 35%
+  Running 1995 (180/481) (2.84 s)  •••••••————————————— 38%
+  Running 1996 (192/481) (3.03 s)  ••••••••———————————— 40%
+  Running 1997 (204/481) (3.22 s)  ••••••••———————————— 43%
+  Running 1998 (216/481) (3.42 s)  •••••••••——————————— 45%
+  Running 1999 (228/481) (3.63 s)  •••••••••——————————— 48%
+  Running 2000 (240/481) (3.84 s)  ••••••••••—————————— 50%
+  Running 2001 (252/481) (4.03 s)  ••••••••••—————————— 53%
+  Running 2002 (264/481) (4.22 s)  •••••••••••————————— 55%
+  Running 2003 (276/481) (4.41 s)  •••••••••••————————— 58%
+  Running 2004 (288/481) (4.60 s)  ••••••••••••———————— 60%
+  Running 2005 (300/481) (4.80 s)  ••••••••••••———————— 63%
+  Running 2006 (312/481) (5.00 s)  •••••••••••••——————— 65%
+  Running 2007 (324/481) (5.21 s)  •••••••••••••——————— 68%
+  Running 2008 (336/481) (5.41 s)  ••••••••••••••—————— 70%
+  Running 2009 (348/481) (5.61 s)  ••••••••••••••—————— 73%
+  Running 2010 (360/481) (5.81 s)  •••••••••••••••————— 75%
+  Running 2011 (372/481) (6.01 s)  •••••••••••••••————— 78%
+  Running 2012 (384/481) (6.21 s)  ••••••••••••••••———— 80%
+  Running 2013 (396/481) (6.41 s)  ••••••••••••••••———— 83%
+  Running 2014 (408/481) (6.62 s)  •••••••••••••••••——— 85%
+  Running 2015 (420/481) (6.83 s)  •••••••••••••••••——— 88%
+  Running 2016 (432/481) (7.04 s)  ••••••••••••••••••—— 90%
+  Running 2017 (444/481) (7.26 s)  ••••••••••••••••••—— 93%
+  Running 2018 (456/481) (7.46 s)  •••••••••••••••••••— 95%
+  Running 2019 (468/481) (7.67 s)  •••••••••••••••••••— 98%
+  Running 2020 (480/481) (7.88 s)  •••••••••••••••••••• 100%
 </code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
@@ -664,13 +658,13 @@ Initializing sim with 500 agents</code></pre>
 <p>In the <a href="../api/methods.html#fpsim.methods.SimpleChoice" title="0"><code>SimpleChoice</code></a> module, a woman’s decision about whether to use contraception only depends on her age and whether or not she has ever used contraception before. Compared to the <a href="../api/methods.html#fpsim.methods.StandardChoice" title="0"><code>StandardChoice</code></a> module, the <a href="../api/methods.html#fpsim.methods.SimpleChoice" title="0"><code>SimpleChoice</code></a> module disregards the influence of women’s education, wealth, parity, and urban/rural status on her contraceptive decisions.</p>
 <p>The <a href="../api/methods.html#fpsim.methods.RandomChoice" title="0"><code>RandomChoice</code></a> module is included only for testing purposes. In this module, women choose contraception at random. This module can be useful for sanity checking that the more realistic modules behave as expected.</p>
 <p>It is recommended that use of the <a href="../api/methods.html#fpsim.methods.SimpleChoice" title="0"><code>SimpleChoice</code></a> and <a href="../api/methods.html#fpsim.methods.RandomChoice" title="0"><code>RandomChoice</code></a> modules is reserved for testing purposes, as the <a href="../api/methods.html#fpsim.methods.StandardChoice" title="0"><code>StandardChoice</code></a> captures more of the factors relevant for contraceptive decision making. Nevertheless, the example below shows how to use the <a href="../api/methods.html#fpsim.methods.SimpleChoice" title="0"><code>SimpleChoice</code></a> module. This example can also be considered as a template for anyone wishing to define their own contraceptive choice module.</p>
-<div id="30ae1a0d" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>method_choice <span class="op">=</span> fp.SimpleChoice(location<span class="op">=</span>location)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.Sim(pars<span class="op">=</span>pars, contraception_module<span class="op">=</span>method_choice, analyzers<span class="op">=</span>fp.lifeof_recorder())</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
+<div id="7adaaa45" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>method_choice <span class="op">=</span> fp.<span class="fu">SimpleChoice</span>(<span class="va">location</span><span class="op">=</span>location)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">contraception_module</span><span class="op">=</span>method_choice, <span class="va">analyzers</span><span class="op">=</span>fp.<span class="fu">lifeof_recorder</span>())</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> sim.plot(to_plot<span class="op">=</span><span class="st">'cpr'</span>)<span class="op">;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> sim.analyzers[<span class="dv">0</span>].plot(index<span class="op">=</span><span class="dv">1</span>)<span class="op">;</span> <span class="co"># plot the life events of one woman</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> sim.<span class="fu">plot</span>(<span class="va">to_plot</span><span class="op">=</span><span class="st">'cpr'</span>)<span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> sim.analyzers[<span class="dv">0</span>].<span class="fu">plot</span>(<span class="va">index</span><span class="op">=</span><span class="dv">1</span>)<span class="op">;</span> <span class="co"># plot the life events of one woman</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...
@@ -678,50 +672,50 @@ Initializing sim with 500 agents
   Running 1980 ( 0/481) (0.00 s)  ———————————————————— 0%</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.17/x64/lib/python3.13/site-packages/starsim/time.py:1961: RuntimeWarning: divide by zero encountered in log1p
+<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
   self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  Running 1981 (12/481) (0.18 s)  ———————————————————— 3%
-  Running 1982 (24/481) (0.35 s)  •——————————————————— 5%
-  Running 1983 (36/481) (0.54 s)  •——————————————————— 8%
-  Running 1984 (48/481) (0.73 s)  ••—————————————————— 10%
-  Running 1985 (60/481) (0.92 s)  ••—————————————————— 13%
-  Running 1986 (72/481) (1.11 s)  •••————————————————— 15%
-  Running 1987 (84/481) (1.30 s)  •••————————————————— 18%
-  Running 1988 (96/481) (1.49 s)  ••••———————————————— 20%
-  Running 1989 (108/481) (1.68 s)  ••••———————————————— 23%
-  Running 1990 (120/481) (1.86 s)  •••••——————————————— 25%
-  Running 1991 (132/481) (2.06 s)  •••••——————————————— 28%
-  Running 1992 (144/481) (2.25 s)  ••••••—————————————— 30%
-  Running 1993 (156/481) (2.45 s)  ••••••—————————————— 33%
-  Running 1994 (168/481) (2.63 s)  •••••••————————————— 35%
-  Running 1995 (180/481) (2.82 s)  •••••••————————————— 38%
-  Running 1996 (192/481) (3.02 s)  ••••••••———————————— 40%
-  Running 1997 (204/481) (3.21 s)  ••••••••———————————— 43%
-  Running 1998 (216/481) (3.41 s)  •••••••••——————————— 45%
-  Running 1999 (228/481) (3.60 s)  •••••••••——————————— 48%
-  Running 2000 (240/481) (3.80 s)  ••••••••••—————————— 50%
-  Running 2001 (252/481) (3.99 s)  ••••••••••—————————— 53%
-  Running 2002 (264/481) (4.18 s)  •••••••••••————————— 55%
-  Running 2003 (276/481) (4.38 s)  •••••••••••————————— 58%
-  Running 2004 (288/481) (4.59 s)  ••••••••••••———————— 60%
-  Running 2005 (300/481) (4.79 s)  ••••••••••••———————— 63%
-  Running 2006 (312/481) (4.99 s)  •••••••••••••——————— 65%
-  Running 2007 (324/481) (5.20 s)  •••••••••••••——————— 68%
-  Running 2008 (336/481) (5.40 s)  ••••••••••••••—————— 70%
-  Running 2009 (348/481) (5.61 s)  ••••••••••••••—————— 73%
-  Running 2010 (360/481) (5.82 s)  •••••••••••••••————— 75%
-  Running 2011 (372/481) (6.02 s)  •••••••••••••••————— 78%
-  Running 2012 (384/481) (6.23 s)  ••••••••••••••••———— 80%
-  Running 2013 (396/481) (6.42 s)  ••••••••••••••••———— 83%
-  Running 2014 (408/481) (6.63 s)  •••••••••••••••••——— 85%
-  Running 2015 (420/481) (6.83 s)  •••••••••••••••••——— 88%
-  Running 2016 (432/481) (7.04 s)  ••••••••••••••••••—— 90%
-  Running 2017 (444/481) (7.26 s)  ••••••••••••••••••—— 93%
-  Running 2018 (456/481) (7.48 s)  •••••••••••••••••••— 95%
-  Running 2019 (468/481) (7.70 s)  •••••••••••••••••••— 98%
-  Running 2020 (480/481) (7.91 s)  •••••••••••••••••••• 100%
+<pre><code>  Running 1981 (12/481) (0.17 s)  ———————————————————— 3%
+  Running 1982 (24/481) (0.34 s)  •——————————————————— 5%
+  Running 1983 (36/481) (0.53 s)  •——————————————————— 8%
+  Running 1984 (48/481) (0.71 s)  ••—————————————————— 10%
+  Running 1985 (60/481) (0.89 s)  ••—————————————————— 13%
+  Running 1986 (72/481) (1.07 s)  •••————————————————— 15%
+  Running 1987 (84/481) (1.25 s)  •••————————————————— 18%
+  Running 1988 (96/481) (1.44 s)  ••••———————————————— 20%
+  Running 1989 (108/481) (1.63 s)  ••••———————————————— 23%
+  Running 1990 (120/481) (1.81 s)  •••••——————————————— 25%
+  Running 1991 (132/481) (2.00 s)  •••••——————————————— 28%
+  Running 1992 (144/481) (2.20 s)  ••••••—————————————— 30%
+  Running 1993 (156/481) (2.39 s)  ••••••—————————————— 33%
+  Running 1994 (168/481) (2.58 s)  •••••••————————————— 35%
+  Running 1995 (180/481) (2.77 s)  •••••••————————————— 38%
+  Running 1996 (192/481) (2.95 s)  ••••••••———————————— 40%
+  Running 1997 (204/481) (3.14 s)  ••••••••———————————— 43%
+  Running 1998 (216/481) (3.34 s)  •••••••••——————————— 45%
+  Running 1999 (228/481) (3.53 s)  •••••••••——————————— 48%
+  Running 2000 (240/481) (3.72 s)  ••••••••••—————————— 50%
+  Running 2001 (252/481) (3.92 s)  ••••••••••—————————— 53%
+  Running 2002 (264/481) (4.12 s)  •••••••••••————————— 55%
+  Running 2003 (276/481) (4.31 s)  •••••••••••————————— 58%
+  Running 2004 (288/481) (4.51 s)  ••••••••••••———————— 60%
+  Running 2005 (300/481) (4.70 s)  ••••••••••••———————— 63%
+  Running 2006 (312/481) (4.89 s)  •••••••••••••——————— 65%
+  Running 2007 (324/481) (5.09 s)  •••••••••••••——————— 68%
+  Running 2008 (336/481) (5.29 s)  ••••••••••••••—————— 70%
+  Running 2009 (348/481) (5.49 s)  ••••••••••••••—————— 73%
+  Running 2010 (360/481) (5.69 s)  •••••••••••••••————— 75%
+  Running 2011 (372/481) (5.89 s)  •••••••••••••••————— 78%
+  Running 2012 (384/481) (6.09 s)  ••••••••••••••••———— 80%
+  Running 2013 (396/481) (6.29 s)  ••••••••••••••••———— 83%
+  Running 2014 (408/481) (6.49 s)  •••••••••••••••••——— 85%
+  Running 2015 (420/481) (6.70 s)  •••••••••••••••••——— 88%
+  Running 2016 (432/481) (6.89 s)  ••••••••••••••••••—— 90%
+  Running 2017 (444/481) (7.09 s)  ••••••••••••••••••—— 93%
+  Running 2018 (456/481) (7.31 s)  •••••••••••••••••••— 95%
+  Running 2019 (468/481) (7.51 s)  •••••••••••••••••••— 98%
+  Running 2020 (480/481) (7.72 s)  •••••••••••••••••••• 100%
 </code></pre>
 </div>
 <div class="cell-output cell-output-display">
@@ -750,15 +744,50 @@ Initializing sim with 500 agents
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -833,11 +862,34 @@ Initializing sim with 500 agents
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -846,8 +898,72 @@ Initializing sim with 500 agents
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -861,6 +977,7 @@ Initializing sim with 500 agents
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1023,44 +1140,54 @@ Initializing sim with 500 agents
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1159,7 +1286,10 @@ Initializing sim with 500 agents
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/T1_intro.html" class="pagination-link" aria-label="Getting started">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting started</span>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-886db9e93cfe07519e2d441ee1da90e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-3cefdafd2ba0457161a97bf338b82094.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-886db9e93cfe07519e2d441ee1da90e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-2ea75f15572b8e2720df5d9910bedce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f14a5f6914a4ae08aecc1ba236abe22c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -341,17 +349,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="https://github.com/fpsim/fpsim" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://fpsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T3_interventions_methods.html">Interventions and methods</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T3_interventions_methods.html">Interventions and methods</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -359,7 +368,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -388,13 +397,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -435,13 +441,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/index.html" class="sidebar-item-text sidebar-link">
@@ -450,13 +453,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Calibration</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Calibration</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/calibration/index.html" class="sidebar-item-text sidebar-link">
@@ -473,13 +473,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Contraception</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Contraception</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/contraception/index.html" class="sidebar-item-text sidebar-link">
@@ -496,13 +493,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Integrated modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Integrated modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/integrated-modeling/index.html" class="sidebar-item-text sidebar-link">
@@ -549,7 +543,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="3">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -565,10 +559,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/fpsim/fpsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T3_interventions_methods.html">Interventions and methods</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/T3_interventions_methods.html">Interventions and methods</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Interventions and methods</h1>
 </div>
@@ -589,19 +583,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>At this point, you should now be able to run a single sim, using default or custom parameters and plot the results. In this tutorial, you will learn how to use interventions.</p>
 <p>First, define the basic parmeters as you learned in the previous tutorial.</p>
-<div id="a9d4dc5c" class="cell" data-execution_count="1">
+<div id="18d26d61" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> fpsim <span class="im">as</span> fp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    n_agents   <span class="op">=</span> <span class="dv">1_000</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    location   <span class="op">=</span> <span class="st">'kenya'</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    start_year <span class="op">=</span> <span class="dv">2000</span>, </span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    end_year   <span class="op">=</span> <span class="dv">2020</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    exposure_factor <span class="op">=</span> <span class="fl">1.0</span>  <span class="co"># Overall scale factor on probability of becoming pregnant</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span>   <span class="op">=</span> <span class="dv">1_000</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">location</span>   <span class="op">=</span> <span class="st">'kenya'</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_year</span> <span class="op">=</span> <span class="dv">2000</span>, </span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_year</span>   <span class="op">=</span> <span class="dv">2020</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">exposure_factor</span> <span class="op">=</span> <span class="fl">1.0</span>  <span class="co"># Overall scale factor on probability of becoming pregnant</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>method_choice <span class="op">=</span> fp.RandomChoice()  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>method_choice <span class="op">=</span> fp.<span class="fu">RandomChoice</span>()  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="define-multiple-types-of-interventions" class="level1">
 <h1>Define multiple types of interventions</h1>
@@ -609,8 +603,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="a-simulation-without-intervention-baseline" class="level3">
 <h3 class="anchored" data-anchor-id="a-simulation-without-intervention-baseline">1. A simulation without intervention (baseline)</h3>
 <p>We define our baseline simulation as s1, without any interventions.</p>
-<div id="e0f7369c" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> fp.Sim(pars<span class="op">=</span>pars, contraception_module<span class="op">=</span>method_choice, label<span class="op">=</span><span class="st">"Baseline"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cc3ec122" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">contraception_module</span><span class="op">=</span>method_choice, <span class="va">label</span><span class="op">=</span><span class="st">"Baseline"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...</code></pre>
@@ -620,9 +614,9 @@ Applying calibration parameters for kenya...</code></pre>
 <section id="a-simulation-with-an-intervention-that-changes-the-efficacy-of-a-method" class="level3">
 <h3 class="anchored" data-anchor-id="a-simulation-with-an-intervention-that-changes-the-efficacy-of-a-method">2. A simulation with an intervention that changes the EFFICACY of a method</h3>
 <p>First, let’s have a look at which contraceptive methods we have available.</p>
-<div id="4de390dc" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Methods <span class="op">=</span> fp.make_methods()</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> method <span class="kw">in</span> Methods.values(): <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>method<span class="sc">.</span>idx<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>method<span class="sc">.</span>label<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a901da14" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Methods <span class="op">=</span> fp.<span class="fu">make_methods</span>()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> method <span class="kw">in</span> Methods.<span class="fu">values</span>(): <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>method<span class="sc">.</span>idx<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>method<span class="sc">.</span>label<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0: None
 1: Pill
@@ -637,12 +631,12 @@ Applying calibration parameters for kenya...</code></pre>
 </div>
 </div>
 <p>Then, let’s add an intervention that changes the efficacy of injectables, and create a new sim with that intervention, called s2.</p>
-<div id="375ba6f8" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>change_efficacy_intervention <span class="op">=</span> fp.update_methods(eff<span class="op">=</span>{<span class="st">"Injectables"</span>: <span class="fl">0.99</span>}, year<span class="op">=</span><span class="dv">2010</span>)  <span class="co"># new efficacy starts in 2010</span></span>
+<div id="6b84f155" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>change_efficacy_intervention <span class="op">=</span> fp.<span class="fu">update_methods</span>(<span class="va">eff</span><span class="op">=</span>{<span class="st">"Injectables"</span>: <span class="fl">0.99</span>}, <span class="va">year</span><span class="op">=</span><span class="dv">2010</span>)  <span class="co"># new efficacy starts in 2010</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> fp.Sim(pars<span class="op">=</span>pars, contraception_module<span class="op">=</span>method_choice, </span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                 interventions<span class="op">=</span>change_efficacy_intervention, </span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                 label<span class="op">=</span><span class="st">"More effective Injectables"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">contraception_module</span><span class="op">=</span>method_choice, </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                 <span class="va">interventions</span><span class="op">=</span>change_efficacy_intervention, </span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                 <span class="va">label</span><span class="op">=</span><span class="st">"More effective Injectables"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...</code></pre>
@@ -652,14 +646,14 @@ Applying calibration parameters for kenya...</code></pre>
 <section id="a-simulation-with-an-intervention-that-changes-the-distribution-of-durations-on-the-method" class="level3">
 <h3 class="anchored" data-anchor-id="a-simulation-with-an-intervention-that-changes-the-distribution-of-durations-on-the-method">3. A simulation with an intervention that changes the distribution of DURATIONS on the method</h3>
 <p>Now, let’s try changing a different aspect of the method: the distribution of time-on-method, which is how we specify the duration women use a method. Time-on-method is parameterized as a distribution, which can be either exponential, lognormal, loglogistic, gamma, or weibull. Which distribution is selected for each contraceptiove method, as well as the default parameters used to inform the distribution, is calucalted based on an analysis of DHS calendar data. This analysis is shown in <code>time_on_method.R</code> in the <i>locations/data_processing</i> folder. To impact the duration of use manually, you can set the relevant parameters manually:</p>
-<div id="07b5808f" class="cell" data-execution_count="5">
+<div id="bb286394" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The baseline duration for Injectables is a lognormal with parameter par1=2, and par2=3</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>change_duration_intervention <span class="op">=</span> fp.update_methods(dur_use<span class="op">=</span>{<span class="st">'Injectables'</span>: <span class="bu">dict</span>(dist<span class="op">=</span><span class="st">'lognormal'</span>, par1<span class="op">=</span><span class="dv">3</span>, par2<span class="op">=</span><span class="fl">0.2</span>)}, year<span class="op">=</span><span class="dv">2010</span>) </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>change_duration_intervention <span class="op">=</span> fp.<span class="fu">update_methods</span>(<span class="va">dur_use</span><span class="op">=</span>{<span class="st">'Injectables'</span>: <span class="bu">dict</span>(<span class="va">dist</span><span class="op">=</span><span class="st">'lognormal'</span>, <span class="va">par1</span><span class="op">=</span><span class="dv">3</span>, <span class="va">par2</span><span class="op">=</span><span class="fl">0.2</span>)}, <span class="va">year</span><span class="op">=</span><span class="dv">2010</span>) </span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a simulaiton for this intervention called s3</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>s3 <span class="op">=</span> fp.Sim(pars<span class="op">=</span>pars, contraception_module<span class="op">=</span>method_choice, </span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>                 interventions<span class="op">=</span>change_duration_intervention, </span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                 label<span class="op">=</span><span class="st">"Longer time on Injectables"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>s3 <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">contraception_module</span><span class="op">=</span>method_choice, </span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>                 <span class="va">interventions</span><span class="op">=</span>change_duration_intervention, </span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                 <span class="va">label</span><span class="op">=</span><span class="st">"Longer time on Injectables"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...</code></pre>
@@ -670,14 +664,14 @@ Applying calibration parameters for kenya...</code></pre>
 <h3 class="anchored" data-anchor-id="a-simulation-with-an-intervention-that-changes-the-method-mix">4. A simulation with an intervention that changes the METHOD MIX</h3>
 <p>Finally, let’s add a scenrio that impacts the method mix, or the probability of selecting a specific method when a woman starts using one. Method mix is defined as a set of matrices, depending on the method she used previously, her postpartum status, and age. This intervention replaces all of those with a single matrix that you define. It is a set of numbers representing the percent of women that will choose (in this order): * Pill * IUD * Injectable * Condom * BTL * Withdrawal * Implant * Other traditional * Other modern</p>
 <p>You can specify the percent who chooses each of these methods, and the year to start using this percentage, as follows:</p>
-<div id="7b75aaf9" class="cell" data-execution_count="6">
+<div id="7cf7d419" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The values in method_mix should add up to 1, but if they don't, the intervention update_methods() will autamotailly normalize them to add up to 1. </span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>change_mix <span class="op">=</span> fp.update_methods(method_mix<span class="op">=</span>[<span class="fl">0.25</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span>, <span class="fl">0.0</span>, <span class="fl">0.05</span>, <span class="fl">0.3</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.0</span>], year<span class="op">=</span><span class="fl">2010.0</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>change_mix <span class="op">=</span> fp.<span class="fu">update_methods</span>(<span class="va">method_mix</span><span class="op">=</span>[<span class="fl">0.25</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span>, <span class="fl">0.0</span>, <span class="fl">0.05</span>, <span class="fl">0.3</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.0</span>], <span class="va">year</span><span class="op">=</span><span class="fl">2010.0</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a simulation for this intervention called s4</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>s4 <span class="op">=</span> fp.Sim(pars<span class="op">=</span>pars, contraception_module<span class="op">=</span>method_choice, </span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>            interventions<span class="op">=</span>change_mix, </span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">'Different mix'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>s4 <span class="op">=</span> fp.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">contraception_module</span><span class="op">=</span>method_choice, </span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>            <span class="va">interventions</span><span class="op">=</span>change_mix, </span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>            <span class="va">label</span><span class="op">=</span><span class="st">'Different mix'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Loading data from files in /home/runner/work/fpsim/fpsim/fpsim/locations/kenya/data... 
 Applying calibration parameters for kenya...</code></pre>
@@ -688,114 +682,114 @@ Applying calibration parameters for kenya...</code></pre>
 <section id="run-multiple-simulations" class="level1">
 <h1>Run multiple simulations</h1>
 <p>To run all of these simulations together, create a list of all the simulations you want to include, the use msim to run a multisim analysis as follows:</p>
-<div id="7caff8f0" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>simlist <span class="op">=</span> sc.autolist([s1, s2, s3, s4])</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.MultiSim(sims<span class="op">=</span>simlist)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>msim.run(parallel<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c1a8b795" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>simlist <span class="op">=</span> sc.<span class="fu">autolist</span>([s1, s2, s3, s4])</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">MultiSim</span>(<span class="va">sims</span><span class="op">=</span>simlist)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">run</span>(<span class="va">parallel</span><span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Initializing sim "Baseline" with 1000 agents
   Running "Baseline": 2000 ( 0/241) (0.00 s)  ———————————————————— 0%</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.17/x64/lib/python3.13/site-packages/starsim/time.py:1961: RuntimeWarning: divide by zero encountered in log1p
+<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
   self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  Running "Baseline": 2001 (12/241) (0.17 s)  •——————————————————— 5%
-  Running "Baseline": 2002 (24/241) (0.34 s)  ••—————————————————— 10%
-  Running "Baseline": 2003 (36/241) (0.51 s)  •••————————————————— 15%
-  Running "Baseline": 2004 (48/241) (0.67 s)  ••••———————————————— 20%
-  Running "Baseline": 2005 (60/241) (0.84 s)  •••••——————————————— 25%
-  Running "Baseline": 2006 (72/241) (1.01 s)  ••••••—————————————— 30%
-  Running "Baseline": 2007 (84/241) (1.18 s)  •••••••————————————— 35%
-  Running "Baseline": 2008 (96/241) (1.35 s)  ••••••••———————————— 40%
-  Running "Baseline": 2009 (108/241) (1.52 s)  •••••••••——————————— 45%
-  Running "Baseline": 2010 (120/241) (1.69 s)  ••••••••••—————————— 50%
-  Running "Baseline": 2011 (132/241) (1.86 s)  •••••••••••————————— 55%
-  Running "Baseline": 2012 (144/241) (2.03 s)  ••••••••••••———————— 60%
-  Running "Baseline": 2013 (156/241) (2.21 s)  •••••••••••••——————— 65%
-  Running "Baseline": 2014 (168/241) (2.38 s)  ••••••••••••••—————— 70%</code></pre>
+<pre><code>  Running "Baseline": 2001 (12/241) (0.16 s)  •——————————————————— 5%
+  Running "Baseline": 2002 (24/241) (0.32 s)  ••—————————————————— 10%
+  Running "Baseline": 2003 (36/241) (0.48 s)  •••————————————————— 15%
+  Running "Baseline": 2004 (48/241) (0.64 s)  ••••———————————————— 20%
+  Running "Baseline": 2005 (60/241) (0.80 s)  •••••——————————————— 25%
+  Running "Baseline": 2006 (72/241) (0.96 s)  ••••••—————————————— 30%
+  Running "Baseline": 2007 (84/241) (1.13 s)  •••••••————————————— 35%
+  Running "Baseline": 2008 (96/241) (1.29 s)  ••••••••———————————— 40%
+  Running "Baseline": 2009 (108/241) (1.45 s)  •••••••••——————————— 45%
+  Running "Baseline": 2010 (120/241) (1.62 s)  ••••••••••—————————— 50%
+  Running "Baseline": 2011 (132/241) (1.78 s)  •••••••••••————————— 55%
+  Running "Baseline": 2012 (144/241) (1.95 s)  ••••••••••••———————— 60%
+  Running "Baseline": 2013 (156/241) (2.12 s)  •••••••••••••——————— 65%
+  Running "Baseline": 2014 (168/241) (2.29 s)  ••••••••••••••—————— 70%</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.17/x64/lib/python3.13/site-packages/starsim/time.py:1961: RuntimeWarning: divide by zero encountered in log1p
+<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/time.py:1967: RuntimeWarning: divide by zero encountered in log1p
   self._rate = -np.log1p(-v) # Will raise a NumPy warning if it's an array with 1.0 values</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  Running "Baseline": 2015 (180/241) (3.31 s)  •••••••••••••••————— 75%
-  Running "Baseline": 2016 (192/241) (3.49 s)  ••••••••••••••••———— 80%
-  Running "Baseline": 2017 (204/241) (3.68 s)  •••••••••••••••••——— 85%
-  Running "Baseline": 2018 (216/241) (3.88 s)  ••••••••••••••••••—— 90%
-  Running "Baseline": 2019 (228/241) (4.06 s)  •••••••••••••••••••— 95%
-  Running "Baseline": 2020 (240/241) (4.25 s)  •••••••••••••••••••• 100%
+<pre><code>  Running "Baseline": 2015 (180/241) (3.18 s)  •••••••••••••••————— 75%
+  Running "Baseline": 2016 (192/241) (3.36 s)  ••••••••••••••••———— 80%
+  Running "Baseline": 2017 (204/241) (3.53 s)  •••••••••••••••••——— 85%
+  Running "Baseline": 2018 (216/241) (3.70 s)  ••••••••••••••••••—— 90%
+  Running "Baseline": 2019 (228/241) (3.88 s)  •••••••••••••••••••— 95%
+  Running "Baseline": 2020 (240/241) (4.06 s)  •••••••••••••••••••• 100%
 
 Initializing sim "More effective Injectables" with 1000 agents
   Running "More effective Injectables": 2000 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running "More effective Injectables": 2001 (12/241) (0.17 s)  •——————————————————— 5%
-  Running "More effective Injectables": 2002 (24/241) (0.34 s)  ••—————————————————— 10%
-  Running "More effective Injectables": 2003 (36/241) (0.51 s)  •••————————————————— 15%
-  Running "More effective Injectables": 2004 (48/241) (0.68 s)  ••••———————————————— 20%
-  Running "More effective Injectables": 2005 (60/241) (0.85 s)  •••••——————————————— 25%
-  Running "More effective Injectables": 2006 (72/241) (1.02 s)  ••••••—————————————— 30%
-  Running "More effective Injectables": 2007 (84/241) (1.19 s)  •••••••————————————— 35%
-  Running "More effective Injectables": 2008 (96/241) (1.36 s)  ••••••••———————————— 40%
-  Running "More effective Injectables": 2009 (108/241) (1.53 s)  •••••••••——————————— 45%
-  Running "More effective Injectables": 2010 (120/241) (1.71 s)  ••••••••••—————————— 50%
-  Running "More effective Injectables": 2011 (132/241) (1.88 s)  •••••••••••————————— 55%
-  Running "More effective Injectables": 2012 (144/241) (2.06 s)  ••••••••••••———————— 60%
-  Running "More effective Injectables": 2013 (156/241) (2.23 s)  •••••••••••••——————— 65%
-  Running "More effective Injectables": 2014 (168/241) (2.40 s)  ••••••••••••••—————— 70%
-  Running "More effective Injectables": 2015 (180/241) (2.58 s)  •••••••••••••••————— 75%
-  Running "More effective Injectables": 2016 (192/241) (2.76 s)  ••••••••••••••••———— 80%
-  Running "More effective Injectables": 2017 (204/241) (2.93 s)  •••••••••••••••••——— 85%
-  Running "More effective Injectables": 2018 (216/241) (3.11 s)  ••••••••••••••••••—— 90%
-  Running "More effective Injectables": 2019 (228/241) (3.29 s)  •••••••••••••••••••— 95%
-  Running "More effective Injectables": 2020 (240/241) (3.47 s)  •••••••••••••••••••• 100%
+  Running "More effective Injectables": 2001 (12/241) (0.16 s)  •——————————————————— 5%
+  Running "More effective Injectables": 2002 (24/241) (0.31 s)  ••—————————————————— 10%
+  Running "More effective Injectables": 2003 (36/241) (0.47 s)  •••————————————————— 15%
+  Running "More effective Injectables": 2004 (48/241) (0.63 s)  ••••———————————————— 20%
+  Running "More effective Injectables": 2005 (60/241) (0.79 s)  •••••——————————————— 25%
+  Running "More effective Injectables": 2006 (72/241) (0.96 s)  ••••••—————————————— 30%
+  Running "More effective Injectables": 2007 (84/241) (1.12 s)  •••••••————————————— 35%
+  Running "More effective Injectables": 2008 (96/241) (1.28 s)  ••••••••———————————— 40%
+  Running "More effective Injectables": 2009 (108/241) (1.44 s)  •••••••••——————————— 45%
+  Running "More effective Injectables": 2010 (120/241) (1.61 s)  ••••••••••—————————— 50%
+  Running "More effective Injectables": 2011 (132/241) (1.77 s)  •••••••••••————————— 55%
+  Running "More effective Injectables": 2012 (144/241) (1.94 s)  ••••••••••••———————— 60%
+  Running "More effective Injectables": 2013 (156/241) (2.10 s)  •••••••••••••——————— 65%
+  Running "More effective Injectables": 2014 (168/241) (2.27 s)  ••••••••••••••—————— 70%
+  Running "More effective Injectables": 2015 (180/241) (2.44 s)  •••••••••••••••————— 75%
+  Running "More effective Injectables": 2016 (192/241) (2.61 s)  ••••••••••••••••———— 80%
+  Running "More effective Injectables": 2017 (204/241) (2.79 s)  •••••••••••••••••——— 85%
+  Running "More effective Injectables": 2018 (216/241) (2.96 s)  ••••••••••••••••••—— 90%
+  Running "More effective Injectables": 2019 (228/241) (3.15 s)  •••••••••••••••••••— 95%
+  Running "More effective Injectables": 2020 (240/241) (3.33 s)  •••••••••••••••••••• 100%
 
 Initializing sim "Longer time on Injectables" with 1000 agents
   Running "Longer time on Injectables": 2000 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running "Longer time on Injectables": 2001 (12/241) (0.17 s)  •——————————————————— 5%
-  Running "Longer time on Injectables": 2002 (24/241) (0.33 s)  ••—————————————————— 10%
+  Running "Longer time on Injectables": 2001 (12/241) (0.16 s)  •——————————————————— 5%
+  Running "Longer time on Injectables": 2002 (24/241) (0.34 s)  ••—————————————————— 10%
   Running "Longer time on Injectables": 2003 (36/241) (0.50 s)  •••————————————————— 15%
-  Running "Longer time on Injectables": 2004 (48/241) (0.67 s)  ••••———————————————— 20%
-  Running "Longer time on Injectables": 2005 (60/241) (0.84 s)  •••••——————————————— 25%
-  Running "Longer time on Injectables": 2006 (72/241) (1.02 s)  ••••••—————————————— 30%
-  Running "Longer time on Injectables": 2007 (84/241) (1.19 s)  •••••••————————————— 35%
-  Running "Longer time on Injectables": 2008 (96/241) (1.36 s)  ••••••••———————————— 40%
-  Running "Longer time on Injectables": 2009 (108/241) (1.54 s)  •••••••••——————————— 45%
-  Running "Longer time on Injectables": 2010 (120/241) (1.71 s)  ••••••••••—————————— 50%
-  Running "Longer time on Injectables": 2011 (132/241) (1.89 s)  •••••••••••————————— 55%
-  Running "Longer time on Injectables": 2012 (144/241) (2.06 s)  ••••••••••••———————— 60%
-  Running "Longer time on Injectables": 2013 (156/241) (2.24 s)  •••••••••••••——————— 65%
-  Running "Longer time on Injectables": 2014 (168/241) (2.41 s)  ••••••••••••••—————— 70%
-  Running "Longer time on Injectables": 2015 (180/241) (2.59 s)  •••••••••••••••————— 75%
-  Running "Longer time on Injectables": 2016 (192/241) (2.77 s)  ••••••••••••••••———— 80%
-  Running "Longer time on Injectables": 2017 (204/241) (2.95 s)  •••••••••••••••••——— 85%
-  Running "Longer time on Injectables": 2018 (216/241) (3.13 s)  ••••••••••••••••••—— 90%
-  Running "Longer time on Injectables": 2019 (228/241) (3.31 s)  •••••••••••••••••••— 95%
-  Running "Longer time on Injectables": 2020 (240/241) (3.50 s)  •••••••••••••••••••• 100%
+  Running "Longer time on Injectables": 2004 (48/241) (0.66 s)  ••••———————————————— 20%
+  Running "Longer time on Injectables": 2005 (60/241) (0.82 s)  •••••——————————————— 25%
+  Running "Longer time on Injectables": 2006 (72/241) (0.99 s)  ••••••—————————————— 30%
+  Running "Longer time on Injectables": 2007 (84/241) (1.15 s)  •••••••————————————— 35%
+  Running "Longer time on Injectables": 2008 (96/241) (1.31 s)  ••••••••———————————— 40%
+  Running "Longer time on Injectables": 2009 (108/241) (1.48 s)  •••••••••——————————— 45%
+  Running "Longer time on Injectables": 2010 (120/241) (1.65 s)  ••••••••••—————————— 50%
+  Running "Longer time on Injectables": 2011 (132/241) (1.81 s)  •••••••••••————————— 55%
+  Running "Longer time on Injectables": 2012 (144/241) (1.98 s)  ••••••••••••———————— 60%
+  Running "Longer time on Injectables": 2013 (156/241) (2.15 s)  •••••••••••••——————— 65%
+  Running "Longer time on Injectables": 2014 (168/241) (2.32 s)  ••••••••••••••—————— 70%
+  Running "Longer time on Injectables": 2015 (180/241) (2.49 s)  •••••••••••••••————— 75%
+  Running "Longer time on Injectables": 2016 (192/241) (2.67 s)  ••••••••••••••••———— 80%
+  Running "Longer time on Injectables": 2017 (204/241) (2.85 s)  •••••••••••••••••——— 85%
+  Running "Longer time on Injectables": 2018 (216/241) (3.03 s)  ••••••••••••••••••—— 90%
+  Running "Longer time on Injectables": 2019 (228/241) (3.21 s)  •••••••••••••••••••— 95%
+  Running "Longer time on Injectables": 2020 (240/241) (3.39 s)  •••••••••••••••••••• 100%
 
 Initializing sim "Different mix" with 1000 agents
   Running "Different mix": 2000 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running "Different mix": 2001 (12/241) (0.17 s)  •——————————————————— 5%
-  Running "Different mix": 2002 (24/241) (0.33 s)  ••—————————————————— 10%
-  Running "Different mix": 2003 (36/241) (0.50 s)  •••————————————————— 15%
-  Running "Different mix": 2004 (48/241) (0.66 s)  ••••———————————————— 20%
-  Running "Different mix": 2005 (60/241) (0.83 s)  •••••——————————————— 25%
-  Running "Different mix": 2006 (72/241) (1.00 s)  ••••••—————————————— 30%
-  Running "Different mix": 2007 (84/241) (1.17 s)  •••••••————————————— 35%
-  Running "Different mix": 2008 (96/241) (1.34 s)  ••••••••———————————— 40%
-  Running "Different mix": 2009 (108/241) (1.51 s)  •••••••••——————————— 45%
-  Running "Different mix": 2010 (120/241) (1.68 s)  ••••••••••—————————— 50%
-  Running "Different mix": 2011 (132/241) (1.85 s)  •••••••••••————————— 55%
-  Running "Different mix": 2012 (144/241) (2.03 s)  ••••••••••••———————— 60%
-  Running "Different mix": 2013 (156/241) (2.21 s)  •••••••••••••——————— 65%
-  Running "Different mix": 2014 (168/241) (2.39 s)  ••••••••••••••—————— 70%
-  Running "Different mix": 2015 (180/241) (2.56 s)  •••••••••••••••————— 75%
-  Running "Different mix": 2016 (192/241) (2.75 s)  ••••••••••••••••———— 80%
-  Running "Different mix": 2017 (204/241) (2.93 s)  •••••••••••••••••——— 85%
-  Running "Different mix": 2018 (216/241) (3.11 s)  ••••••••••••••••••—— 90%
-  Running "Different mix": 2019 (228/241) (3.29 s)  •••••••••••••••••••— 95%
-  Running "Different mix": 2020 (240/241) (3.48 s)  •••••••••••••••••••• 100%
+  Running "Different mix": 2001 (12/241) (0.16 s)  •——————————————————— 5%
+  Running "Different mix": 2002 (24/241) (0.32 s)  ••—————————————————— 10%
+  Running "Different mix": 2003 (36/241) (0.49 s)  •••————————————————— 15%
+  Running "Different mix": 2004 (48/241) (0.65 s)  ••••———————————————— 20%
+  Running "Different mix": 2005 (60/241) (0.82 s)  •••••——————————————— 25%
+  Running "Different mix": 2006 (72/241) (0.98 s)  ••••••—————————————— 30%
+  Running "Different mix": 2007 (84/241) (1.15 s)  •••••••————————————— 35%
+  Running "Different mix": 2008 (96/241) (1.31 s)  ••••••••———————————— 40%
+  Running "Different mix": 2009 (108/241) (1.48 s)  •••••••••——————————— 45%
+  Running "Different mix": 2010 (120/241) (1.64 s)  ••••••••••—————————— 50%
+  Running "Different mix": 2011 (132/241) (1.81 s)  •••••••••••————————— 55%
+  Running "Different mix": 2012 (144/241) (1.98 s)  ••••••••••••———————— 60%
+  Running "Different mix": 2013 (156/241) (2.15 s)  •••••••••••••——————— 65%
+  Running "Different mix": 2014 (168/241) (2.33 s)  ••••••••••••••—————— 70%
+  Running "Different mix": 2015 (180/241) (2.51 s)  •••••••••••••••————— 75%
+  Running "Different mix": 2016 (192/241) (2.68 s)  ••••••••••••••••———— 80%
+  Running "Different mix": 2017 (204/241) (2.87 s)  •••••••••••••••••——— 85%
+  Running "Different mix": 2018 (216/241) (3.05 s)  ••••••••••••••••••—— 90%
+  Running "Different mix": 2019 (228/241) (3.23 s)  •••••••••••••••••••— 95%
+  Running "Different mix": 2020 (240/241) (3.41 s)  •••••••••••••••••••• 100%
 </code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="7">
@@ -803,8 +797,8 @@ Initializing sim "Different mix" with 1000 agents
 </div>
 </div>
 <p>Plot contraceptive use for all of the simulations you just ran.</p>
-<div id="f5e8098e" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>msim.plot(key<span class="op">=</span><span class="st">'cpr'</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="422a02a6" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>(<span class="va">key</span><span class="op">=</span><span class="st">'cpr'</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Figure(1536x960)</code></pre>
 </div>
@@ -846,15 +840,50 @@ Initializing sim "Different mix" with 1000 agents
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -929,11 +958,34 @@ Initializing sim "Different mix" with 1000 agents
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -942,8 +994,72 @@ Initializing sim "Different mix" with 1000 agents
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -957,6 +1073,7 @@ Initializing sim "Different mix" with 1000 agents
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1119,44 +1236,54 @@ Initializing sim "Different mix" with 1000 agents
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1255,7 +1382,10 @@ Initializing sim "Different mix" with 1000 agents
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/T2_intro_to_new_features.html" class="pagination-link" aria-label="Understanding contraceptive use">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Understanding contraceptive use</span>
