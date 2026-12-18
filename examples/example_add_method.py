@@ -57,7 +57,7 @@ def scenario_basic_introduction():
         label='New Injectable',
         efficacy=0.995,
         modern=True,
-        dur_use=ss.lognorm_ex(mean=3, std=1.5),
+        dur_use=ss.lognormal(mean=3, std=1.5),
     )
     
     # Step 2: Create the intervention
@@ -112,7 +112,7 @@ def scenario_brand_new_method():
         csv_name='Hormonal Ring',
         efficacy=0.991,  # 99.1% effective
         modern=True,
-        dur_use=ss.lognorm_ex(mean=1, std=0.5),  # ~1 year average use
+        dur_use=ss.lognormal(mean=1, std=0.5),  # ~1 year average use
     )
     
     # Create intervention - copies switching behavior from IUD
@@ -170,7 +170,7 @@ def scenario_quick_clone():
         year=INTRODUCTION_YEAR,
         copy_from='impl',  # Clone implants
         method_pars={
-            'dur_use': ss.lognorm_ex(mean=3, std=1),  # Fresh distribution (~3 years)
+            'dur_use': ss.lognormal(mean=3, std=1),  # Fresh distribution (~3 years)
         },
         verbose=True,
     )
@@ -222,7 +222,7 @@ def scenario_clone_override():
             'name': 'inj_improved',
             'label': 'Improved Injectable',
             'efficacy': 0.998,  # Improved from ~0.97 to 0.998
-            'dur_use': ss.lognorm_ex(mean=0.5, std=0.2),  # ~6 months average use
+            'dur_use': ss.lognormal(mean=0.5, std=0.2),  # ~6 months average use
         },
         verbose=True,
     )
@@ -271,7 +271,7 @@ def scenario_market_splitting():
         csv_name='DMPA-SC',
         efficacy=0.997,
         modern=True,
-        dur_use=ss.lognorm_ex(mean=0.25, std=0.1),  # 3-month cycle
+        dur_use=ss.lognormal(mean=0.25, std=0.1),  # 3-month cycle
     )
     
     intv = fp.add_method(
@@ -343,22 +343,22 @@ def scenario_custom_duration():
         'Lognormal': {
             'name': 'impl_lognorm',
             'label': 'Implant (Lognormal)',
-            'dur_use': ss.lognorm_ex(mean=3, std=1.5),
+            'dur_use': ss.lognormal(mean=3, std=1.5),
         },
         'Gamma': {
             'name': 'impl_gamma',
             'label': 'Implant (Gamma)',
-            'dur_use': ss.gamma(a=4, scale=0.75),  # mean=3
+            'dur_use': ss.gamma(shape=4, scale=0.75),  # mean=3
         },
         'Weibull': {
             'name': 'impl_weibull',
             'label': 'Implant (Weibull)',
-            'dur_use': ss.weibull(c=2.5, scale=3.4),  # ~mean 3
+            'dur_use': ss.weibull(shape=2.5, scale=3.4),  # ~mean 3
         },
         'Exponential': {
             'name': 'impl_exp',
             'label': 'Implant (Exponential)',
-            'dur_use': ss.expon(scale=3),  # mean=3
+            'dur_use': ss.expon(mean=3),  # mean=3
         },
     }
     
@@ -440,9 +440,8 @@ def plot_scenario_comparison(sim_baseline, sim_with_method, new_method_name, sce
     
     # Plot 3: Cumulative births
     ax = axes[2]
-    # cum_births was removed in v3.6.0; accumulate the per-timestep births result
-    births_baseline = np.cumsum(sim_baseline.results.fp.births)
-    births_new = np.cumsum(sim_with_method.results.fp.births)
+    births_baseline = sim_baseline.results.fp.birth.cum
+    births_new = sim_with_method.results.fp.birth.cum
     ax.plot(years, births_baseline, 'b-', linewidth=2, label='Baseline', alpha=0.8)
     ax.plot(years, births_new, 'r-', linewidth=2, label='With New Method', alpha=0.8)
     ax.axvline(x=INTRODUCTION_YEAR, color='green', linestyle='--', alpha=0.7)

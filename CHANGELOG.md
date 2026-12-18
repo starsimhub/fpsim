@@ -2,6 +2,12 @@
 
 All notable changes to the codebase are documented in this file. Changes that may result in differences in model output, or are required in order to run an old parameter set with the current version, are flagged with the term "Regression information".
 
+## Version 3.7.0 (2026-12-10)
+
+* Refactored for use with Starsim 4.0 and above (`starsim>=4.0.0`).
+* The infant mortality rate (`imr`), like Starsim's maternal mortality ratio, is the infant deaths over the births when summed over a year.
+* *Regression information*: with Starsim 4.0.0, a baby born during a step faces that step's rates, which moves the baseline results slightly.
+
 
 ## Version 3.6.0 (2026-11-01)
 

@@ -50,7 +50,7 @@ class Method:
         import fpsim.methods as fpm
 
         dmpasc = fpm.Method(name='dmpasc', label='DMPA-SC', efficacy=0.983, modern=True,
-                            dur_use=ss.lognorm_ex(ss.years(2), ss.years(1)))
+                            dur_use=ss.lognormal(ss.years(2), ss.years(1)))
         ```
 
     Note:
@@ -79,7 +79,7 @@ class Method:
             scale = 1 / np.exp(self.dur_use.base_scale)
         return scale
 
-    def expon_scale_callback(self, sim, uids):
+    def expon_mean_callback(self, sim, uids):
         """ Sample from exponential distribution with age factors """
         ppl = sim.people
         if sim.connectors.contraception.age_bins is not None:
@@ -135,14 +135,14 @@ class Method:
 
         if dist_type == 'lognorm':
             # Lognormal distribution
-            self.dur_use = ss.lognorm_ex(mean=self.lognorm_mean_callback, std=np.exp(par2))
+            self.dur_use = ss.lognormal(mean=self.lognorm_mean_callback, std=np.exp(par2))
             self.dur_use.base_mean = par1
             self.dur_use.base_std = par2
 
         elif dist_type == 'gamma':
             # Gamma distribution
-            self.dur_use = ss.gamma(a=np.exp(par1), scale=self.gamma_scale_callback)
-            self.dur_use.base_a = par1
+            self.dur_use = ss.gamma(shape=np.exp(par1), scale=self.gamma_scale_callback)
+            self.dur_use.base_shape = par1
             self.dur_use.base_scale = par2
 
         elif dist_type == 'llogis':
@@ -153,14 +153,14 @@ class Method:
 
         elif dist_type == 'weibull':
 
-            self.dur_use = ss.weibull(c=par1, scale=self.weibull_scale_callback)
-            self.dur_use.base_c = par1
+            self.dur_use = ss.weibull(shape=par1, scale=self.weibull_scale_callback)
+            self.dur_use.base_shape = par1
             self.dur_use.base_scale = par2  # This is the scale parameter for the Weibull distribution
 
         elif dist_type == 'exponential':
             # Exponential distribution
 
-            self.dur_use = ss.expon(scale=self.expon_scale_callback)
+            self.dur_use = ss.expon(mean=self.expon_mean_callback)
             self.dur_use.base_scale = par1
 
         if age_factors is not None:
@@ -266,7 +266,7 @@ def make_methods(method_list=None, method_df=None):
             cpars = make_contra_pars()
             method_df = cpars.methods_df
         method_list = make_method_list(method_df)
-    return ss.ndict(method_list, type=Method)
+    return ss.utils.ndict(method_list, type=Method)
 
 
 # %% Define classes to contain information about the way women choose contraception
@@ -318,7 +318,7 @@ class ContraceptiveChoice(ss.Connector):
 
         # Initialize choice distributions for method selection
         self._method_choice_dist = ss.choice(a=self.n_methods, p=np.ones(self.n_methods)/self.n_methods)
-        self._jitter_dist = ss.normal(loc=0, scale=1e-4)
+        self._jitter_dist = ss.normal(mean=0, std=1e-4)
 
         return
 
@@ -336,16 +336,16 @@ class ContraceptiveChoice(ss.Connector):
 
     @property
     def average_dur_use(self):
+        """ The average duration of use of the methods, in steps: a number is in years, and a Starsim distribution's mean is in steps """
         av = 0
         for m in self.methods.values():
             if sc.isnumber(m.dur_use):
-                av += m.dur_use
-            elif hasattr(m.dur_use, 'mean'):
-                # Starsim distribution object
+                av += m.dur_use/self.t.dt_year
+            elif isinstance(m.dur_use, ss.Dist):
                 av += m.dur_use.mean()
             elif hasattr(m.dur_use, 'scale'):
-                # For distributions that use scale parameter as approximation of mean
-                av += m.dur_use.scale
+                # For distributions that use scale parameter as approximation of mean (in years)
+                av += m.dur_use.scale/self.t.dt_year
         return av / len(self.methods)
 
     # ==================================================================================
@@ -488,7 +488,7 @@ class ContraceptiveChoice(ss.Connector):
 
         # Add to methods
         method_list = list(self.methods.values()) + [method]
-        self.methods = ss.ndict(method_list, type=Method)
+        self.methods = ss.utils.ndict(method_list, type=Method)
 
         # Extend method_choice_pars
         if self.pars.method_choice_pars is not None:
@@ -923,14 +923,14 @@ class ContraceptiveChoice(ss.Connector):
         super().init_results()
 
         self.define_results(
-            ss.Result('n_at_risk_non_users', scale=True, label="Number of non-users at risk of pregnancy (aCPR)"),
-            ss.Result('n_at_risk_users', scale=True, label="Number of users at risk of pregnancy (aCPR)"),
-            ss.Result('n_non_users', scale=True, label="Number of non-users (CPR)"),
-            ss.Result('n_mod_users', scale=True, label="Number of modern contraceptive users (mCPR)"),
-            ss.Result('n_users', scale=True, label="Number of contraceptive users (CPR)"),
-            ss.Result('mcpr', scale=False, label="Modern contraceptive prevalence rate (mCPR)"),
-            ss.Result('cpr', scale=False, label="Contraceptive prevalence rate (CPR)"),
-            ss.Result('acpr', scale=False, label="Active contraceptive prevalence rate (aCPR)"),
+            ss.Result('n_at_risk_non_users', label="Number of non-users at risk of pregnancy (aCPR)"),
+            ss.Result('n_at_risk_users', label="Number of users at risk of pregnancy (aCPR)"),
+            ss.Result('n_non_users', label="Number of non-users (CPR)"),
+            ss.Result('n_mod_users', label="Number of modern contraceptive users (mCPR)"),
+            ss.Result('n_users', label="Number of contraceptive users (CPR)"),
+            ss.Result('mcpr', kind='ratio', label="Modern contraceptive prevalence rate (mCPR)"),
+            ss.Result('cpr', kind='ratio', label="Contraceptive prevalence rate (CPR)"),
+            ss.Result('acpr', kind='ratio', label="Active contraceptive prevalence rate (aCPR)"),
         )
         return
 
@@ -944,7 +944,7 @@ class ContraceptiveChoice(ss.Connector):
         fpppl = self.sim.people.fp
         
         # Get people who might use contraception
-        eligible_contra = fpppl.fecund & ~fpppl.pregnant & (fpppl.ti_contra == self.ti)
+        eligible_contra = fpppl.fecund & ~fpppl.P & (fpppl.ti_contra == self.ti)
         self.init_contraception(eligible_contra.uids)
 
         return
@@ -992,8 +992,8 @@ class ContraceptiveChoice(ss.Connector):
         # intervention started them during the postpartum window, or because a prior contra choice's
         # ti_contra happens to land inside pp1/pp6 -- and let those women flow into the pp0 (non-postpartum)
         # path, which handles on_contra state correctly. Symmetric filtering between pp1 and pp6.
-        is_pp1 = ((self.ti - fpppl.ti_delivery[uids]) == 1) & ~fpppl.on_contra[uids]  # Delivered last timestep
-        is_pp6 = ((self.ti - fpppl.ti_delivery[uids]) == 6) & ~fpppl.on_contra[uids]  # They may have decided to use contraception after 1m
+        is_pp1 = ((self.ti - fpppl.ti_delivered[uids]) == 1) & ~fpppl.on_contra[uids]  # Delivered last timestep
+        is_pp6 = ((self.ti - fpppl.ti_delivered[uids]) == 6) & ~fpppl.on_contra[uids]  # They may have decided to use contraception after 1m
         pp0 = uids[~(is_pp1 | is_pp6)]
         pp1 = uids[is_pp1]
         pp6 = uids[is_pp6]
@@ -1061,7 +1061,7 @@ class ContraceptiveChoice(ss.Connector):
                         fpppl.ti_contra[off_contra] = ti + 5
 
         # Set duration of use for everyone, and reset the time they'll next update
-        durs_fixed = ((self.ti - fpppl.ti_delivery[uids]) == 1) & (fpppl.method[uids] == 0)
+        durs_fixed = ((self.ti - fpppl.ti_delivered[uids]) == 1) & (fpppl.method[uids] == 0)
         update_durs = uids[~durs_fixed]
         dur_methods = self.set_dur_method(update_durs)
 
@@ -1074,8 +1074,7 @@ class ContraceptiveChoice(ss.Connector):
         return
 
     def set_dur_method(self, uids, method_used=None):
-        dt = self.t.dt_year
-        timesteps_til_update = np.full(len(uids), np.round(self.average_dur_use/dt), dtype=int)
+        timesteps_til_update = np.full(len(uids), np.round(self.average_dur_use), dtype=int)
         return timesteps_til_update
 
     def set_method(self, uids):
@@ -1094,13 +1093,13 @@ class ContraceptiveChoice(ss.Connector):
         # TODO, could move all update logic to here...
         pass
 
-    def update_results(self):
+    def record_states(self):
         """
         Note that we are not including LAM users in mCPR as this model counts
         all women passively using LAM but DHS data records only women who self-report
         LAM which is much lower. Follows the DHS definition of mCPR.
         """
-        super().update_results()
+        super().record_states()
         ppl = self.sim.people
         method_age = self.sim.pars.fp['method_age'] <= ppl.age
         fecund_age = ppl.age < self.sim.pars.fp['age_limit_fecundity']
@@ -1125,7 +1124,7 @@ class ContraceptiveChoice(ss.Connector):
         # Track aCPR
         # Denominator of possible users excludes pregnant women and those not sexually active in the last 4 weeks
         # Used to compare new metrics of contraceptive prevalence and eventually unmet need to traditional mCPR definitions
-        denominator = method_age * fecund_age * ppl.female * ~ppl.fp.pregnant * ppl.fp.sexually_active
+        denominator = method_age * fecund_age * ppl.female * ~ppl.fp.P * ppl.fp.sexually_active
         numerator = ppl.fp.method != 0
         n_at_risk_non_users = np.sum((ppl.fp.method == 0) * denominator)
         n_at_risk_users = np.sum(numerator * denominator)
@@ -1161,7 +1160,7 @@ class RandomChoice(ContraceptiveChoice):
 
         methods = fpm.make_methods()
         methods += fpm.Method(name='dmpasc', label='DMPA-SC', efficacy=0.983, modern=True,
-                              dur_use=ss.lognorm_ex(ss.years(2), ss.years(1)))
+                              dur_use=ss.lognormal(ss.years(2), ss.years(1)))
         sim = fp.Sim(location='kenya', contraception_module=fpm.RandomChoice(methods=methods))
         ```
     """
@@ -1171,7 +1170,8 @@ class RandomChoice(ContraceptiveChoice):
 
         # Set durations
         for method in self.methods.values():
-            method.dur_use = ss.lognorm_ex(mean=ss.years(1), std=ss.years(1))
+            if method.dur_use is None: # Unless given
+                method.dur_use = ss.lognormal(mean=ss.years(1), std=ss.years(1))
         return
 
     def init_method_dist(self, uids):
@@ -1430,7 +1430,7 @@ class SimpleChoice(RandomChoice):
                             except:
                                 errormsg = f'Cannot find {key} in method switch for {mname}!'
                                 raise ValueError(errormsg)
-                            self._jitter_dist.set(scale=jitter)
+                            self._jitter_dist.set(std=jitter)
                             these_probs = [p if p > 0 else p+abs(self._jitter_dist.rvs(1)[0]) for p in these_probs]  # No 0s
                             these_probs = np.array(these_probs) * self.pars['method_weights']  # Scale by weights
                             these_probs = these_probs/sum(these_probs)  # Renormalize
@@ -1454,7 +1454,7 @@ class SimpleChoice(RandomChoice):
 
             if len(switch_iinds):
                 these_probs = mcp[key]
-                self._jitter_dist.set(scale=jitter)
+                self._jitter_dist.set(std=jitter)
                 these_probs = [p if p > 0 else p+abs(self._jitter_dist.rvs(1)[0]) for p in these_probs]  # No 0s
                 these_probs = np.array(these_probs) * self.pars['method_weights']  # Scale by weights
                 these_probs = these_probs/sum(these_probs)  # Renormalize
@@ -1550,7 +1550,7 @@ class StandardChoice(SimpleChoice):
         
         ppl = self.sim.people
 
-        pp1 = self.ti - ppl.fp.ti_delivery <= 1
+        pp1 = self.ti - ppl.fp.ti_delivered <= 1
         nonpp1 = ~pp1  # Delivered last timestep
         bday = (ppl.age - ppl.int_age()) <= self.t.dt_year
         
